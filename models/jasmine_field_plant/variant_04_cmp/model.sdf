@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="variant_04_cmp">
+    <static>false</static>
+    <link name="root_link">
+      <inertial>
+        <pose>0 0 0.04 0 0 0</pose>
+        <mass>1.5</mass>
+        <inertia><ixx>0.005</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.005</iyy><iyz>0</iyz><izz>0.005</izz></inertia>
+      </inertial>
+      <collision name="root_collar_collision">
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry><cylinder><radius>0.085</radius><length>0.12</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <joint name="root_fixed_to_world" type="fixed">
+      <parent>world</parent>
+      <child>root_link</child>
+    </joint>
+
+    <link name="cluster_01_sway_intermediate_link">
+      <pose relative_to="root_link">-0.01365 -0.02095 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_01_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_01_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_01_link">
+      <pose relative_to="cluster_01_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0.00237 0.00213 0.38239 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_01_collision">
+        <pose>0.00237 0.00213 0.38239 -0.00557 0.00621 -2e-05</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6501</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_01_visual">
+        <geometry><mesh><uri>model://variant_04_cmp/meshes/cluster_01.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_01_sway_y_joint" type="revolute">
+      <parent>cluster_01_sway_intermediate_link</parent>
+      <child>cluster_01_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="cluster_02_sway_intermediate_link">
+      <pose relative_to="root_link">0.02095 -0.01365 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_02_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_02_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_02_link">
+      <pose relative_to="cluster_02_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>-0.032 0.01193 0.38008 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_02_collision">
+        <pose>-0.032 0.01193 0.38008 -0.03139 -0.08394 0.00132</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6487</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_02_visual">
+        <geometry><mesh><uri>model://variant_04_cmp/meshes/cluster_02.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_02_sway_y_joint" type="revolute">
+      <parent>cluster_02_sway_intermediate_link</parent>
+      <child>cluster_02_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="cluster_03_sway_intermediate_link">
+      <pose relative_to="root_link">0.01365 0.02095 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_03_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_03_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_03_link">
+      <pose relative_to="cluster_03_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0.03123 0.0281 0.40011 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_03_collision">
+        <pose>0.03123 0.0281 0.40011 -0.07012 0.07772 -0.00273</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6839</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_03_visual">
+        <geometry><mesh><uri>model://variant_04_cmp/meshes/cluster_03.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_03_sway_y_joint" type="revolute">
+      <parent>cluster_03_sway_intermediate_link</parent>
+      <child>cluster_03_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="cluster_04_sway_intermediate_link">
+      <pose relative_to="root_link">-0.02095 0.01365 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_04_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_04_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_04_link">
+      <pose relative_to="cluster_04_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>-0.00608 0.03588 0.40135 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_04_collision">
+        <pose>-0.00608 0.03588 0.40135 -0.08915 -0.0151 0.00067</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6851</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_04_visual">
+        <geometry><mesh><uri>model://variant_04_cmp/meshes/cluster_04.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_04_sway_y_joint" type="revolute">
+      <parent>cluster_04_sway_intermediate_link</parent>
+      <child>cluster_04_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+  </model>
+</sdf>

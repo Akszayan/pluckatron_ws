@@ -1,0 +1,849 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="variant_04_brk">
+    <static>false</static>
+    <link name="root_link">
+      <inertial>
+        <pose>0 0 0.04 0 0 0</pose>
+        <mass>1.5</mass>
+        <inertia><ixx>0.005</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.005</iyy><iyz>0</iyz><izz>0.005</izz></inertia>
+      </inertial>
+      <collision name="root_collar_collision">
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry><cylinder><radius>0.085</radius><length>0.12</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <joint name="root_fixed_to_world" type="fixed">
+      <parent>world</parent>
+      <child>root_link</child>
+    </joint>
+
+    <link name="cluster_01_sway_intermediate_link">
+      <pose relative_to="root_link">-0.01365 -0.02095 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_01_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_01_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_01_link">
+      <pose relative_to="cluster_01_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>-0.01692 0.01979 0.39216 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_01_collision">
+        <pose>-0.01692 0.01979 0.39216 -0.05042 -0.04306 0.00109</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6681</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_01_visual">
+        <geometry><mesh><uri>model://variant_04_brk/meshes/cluster_01.glb</uri></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_00_visual">
+        <pose>0.42919 0.06172 0.87145 -0.37606 0.53472 -0.10415</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0455 1.0455 1.0455</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_01_visual">
+        <pose>0.30457 -0.05506 0.85852 0.06643 0.24656 0.00823</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1875 1.1875 1.1875</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_02_visual">
+        <pose>0.233 0.51646 0.81834 -0.36654 0.54027 -0.10256</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.1261 1.1261 1.1261</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_03_visual">
+        <pose>-0.51607 -0.2671 0.80226 0.50549 -0.43174 -0.11315</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1664 1.1664 1.1664</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_04_visual">
+        <pose>-0.54179 -0.04128 0.80107 -0.1521 -0.6185 0.04868</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.1371 1.1371 1.1371</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_05_visual">
+        <pose>-0.31376 -0.14498 0.79199 0.17087 -0.61461 -0.05435</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.1068 1.1068 1.1068</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_06_visual">
+        <pose>-0.05153 0.5631 0.75739 -0.58816 -0.32062 0.09786</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0253 1.0253 1.0253</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_07_visual">
+        <pose>0.06383 0.44531 0.71526 -0.39859 0.04525 -0.00914</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0578 1.0578 1.0578</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_08_visual">
+        <pose>-0.38913 -0.08818 0.70283 0.11098 -0.38362 -0.02157</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1297 1.1297 1.1297</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_09_visual">
+        <pose>0.30408 -0.20152 0.69908 0.59761 0.30352 0.09415</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0794 1.0794 1.0794</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_10_visual">
+        <pose>0.17403 0.48502 0.62532 -0.55887 0.36656 -0.10628</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1482 1.1482 1.1482</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_11_visual">
+        <pose>0.38268 0.06677 0.57314 -0.24223 0.59513 -0.07462</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1193 1.1193 1.1193</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_12_visual">
+        <pose>-0.03641 -0.24826 0.54523 0.67064 0.03498 0.01219</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.156 1.156 1.156</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_01_tip_13_visual">
+        <pose>-0.00396 0.40668 0.4448 -0.65463 -0.14994 0.05099</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0897 1.0897 1.0897</scale></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_01_sway_y_joint" type="revolute">
+      <parent>cluster_01_sway_intermediate_link</parent>
+      <child>cluster_01_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="cluster_02_sway_intermediate_link">
+      <pose relative_to="root_link">0.02095 -0.01365 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_02_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_02_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_02_link">
+      <pose relative_to="cluster_02_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>-0.01769 0.00825 0.38965 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_02_collision">
+        <pose>-0.01769 0.00825 0.38965 -0.02116 -0.04535 0.00048</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6632</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_02_visual">
+        <geometry><mesh><uri>model://variant_04_brk/meshes/cluster_02.glb</uri></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_00_visual">
+        <pose>0.49637 0.06899 0.85433 0.13304 0.62196 0.04282</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.1643 1.1643 1.1643</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_01_visual">
+        <pose>-0.06373 0.51192 0.83495 -0.6495 0.17069 -0.05759</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1423 1.1423 1.1423</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_02_visual">
+        <pose>-0.37783 -0.3822 0.82301 0.65039 -0.16728 -0.05652</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.026 1.026 1.026</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_03_visual">
+        <pose>0.37127 0.27104 0.79313 -0.62749 0.23829 -0.07765</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0233 1.0233 1.0233</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_04_visual">
+        <pose>0.356 0.10807 0.7788 -0.09048 0.34307 -0.01568</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0245 1.0245 1.0245</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_05_visual">
+        <pose>-0.12732 -0.37797 0.77692 0.61433 -0.26953 -0.08596</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.118 1.118 1.118</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_06_visual">
+        <pose>-0.26232 0.41814 0.77569 -0.42935 -0.49925 0.11106</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1417 1.1417 1.1417</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_07_visual">
+        <pose>-0.36451 -0.16583 0.75672 0.17955 -0.32691 -0.02969</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1339 1.1339 1.1339</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_08_visual">
+        <pose>-0.12446 0.35149 0.74942 -0.31272 -0.0928 0.01464</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1333 1.1333 1.1333</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_09_visual">
+        <pose>-0.49943 -0.07307 0.693 -0.0905 -0.62793 0.0294</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0807 1.0807 1.0807</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_10_visual">
+        <pose>0.40189 0.03744 0.63985 0.16358 0.61618 0.05216</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1529 1.1529 1.1529</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_11_visual">
+        <pose>-0.05857 0.43441 0.62576 -0.66298 0.10723 -0.03694</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0839 1.0839 1.0839</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_12_visual">
+        <pose>0.119 -0.25334 0.55445 0.53303 0.40053 0.11072</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0369 1.0369 1.0369</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_02_tip_13_visual">
+        <pose>-0.26629 0.27292 0.50076 -0.30918 -0.56932 0.09113</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.1671 1.1671 1.1671</scale></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_02_sway_y_joint" type="revolute">
+      <parent>cluster_02_sway_intermediate_link</parent>
+      <child>cluster_02_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="cluster_03_sway_intermediate_link">
+      <pose relative_to="root_link">0.01365 0.02095 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_03_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_03_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_03_link">
+      <pose relative_to="cluster_03_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0.00984 0.02255 0.3949 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_03_collision">
+        <pose>0.00984 0.02255 0.3949 -0.05704 0.02487 -0.00071</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6726</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_03_visual">
+        <geometry><mesh><uri>model://variant_04_brk/meshes/cluster_03.glb</uri></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_00_visual">
+        <pose>0.36047 0.46085 0.86504 -0.63428 0.22001 -0.07247</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1612 1.1612 1.1612</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_01_visual">
+        <pose>0.45948 0.25711 0.85934 -0.15662 0.61761 -0.05006</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0624 1.0624 1.0624</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_02_visual">
+        <pose>-0.36306 0.35279 0.84266 -0.62897 -0.23446 0.07658</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0604 1.0604 1.0604</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_03_visual">
+        <pose>0.31257 0.23988 0.77698 -0.25257 0.30071 -0.03846</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0509 1.0509 1.0509</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_04_visual">
+        <pose>-0.31265 0.18956 0.75801 -0.19448 -0.26445 0.02595</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1646 1.1646 1.1646</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_05_visual">
+        <pose>-0.05757 -0.38499 0.72094 0.60919 -0.28056 -0.08873</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.161 1.161 1.161</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_06_visual">
+        <pose>-0.23169 0.39385 0.6924 -0.67097 -0.02789 0.00972</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0377 1.0377 1.0377</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_07_visual">
+        <pose>0.23066 0.33653 0.53574 -0.63169 0.22719 -0.07453</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0584 1.0584 1.0584</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_08_visual">
+        <pose>0.14008 -0.30085 0.53213 0.54703 0.38278 0.10861</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0536 1.0536 1.0536</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_03_tip_09_visual">
+        <pose>-0.34713 0.04962 0.47919 0.13746 -0.6212 -0.04419</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0428 1.0428 1.0428</scale></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_03_sway_y_joint" type="revolute">
+      <parent>cluster_03_sway_intermediate_link</parent>
+      <child>cluster_03_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="cluster_04_sway_intermediate_link">
+      <pose relative_to="root_link">-0.02095 0.01365 -0.012 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial>
+    </link>
+    <joint name="cluster_04_sway_x_joint" type="revolute">
+      <parent>root_link</parent>
+      <child>cluster_04_sway_intermediate_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="cluster_04_link">
+      <pose relative_to="cluster_04_sway_intermediate_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0.02957 0.05231 0.39242 0 0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.004</ixx><iyy>0.004</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="cluster_04_collision">
+        <pose>0.02957 0.05231 0.39242 -0.13253 0.07457 -0.00495</pose>
+        <geometry><cylinder><radius>0.075</radius><length>0.6749</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.75</mu><mu2>0.75</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cluster_04_visual">
+        <geometry><mesh><uri>model://variant_04_brk/meshes/cluster_04.glb</uri></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_00_visual">
+        <pose>0.20567 -0.1481 0.87436 0.11718 0.158 0.00929</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1777 1.1777 1.1777</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_01_visual">
+        <pose>-0.50854 0.13397 0.86645 -0.03434 -0.63228 0.01123</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1894 1.1894 1.1894</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_02_visual">
+        <pose>0.40751 0.37924 0.83385 -0.33791 0.55565 -0.09722</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0959 1.0959 1.0959</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_03_visual">
+        <pose>-0.29531 0.14682 0.78391 -0.15076 -0.28496 0.02167</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1984 1.1984 1.1984</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_04_visual">
+        <pose>0.22013 0.4801 0.7838 -0.67083 -0.03115 0.01086</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0537 1.0537 1.0537</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_05_visual">
+        <pose>0.1918 -0.36878 0.76357 0.66222 0.11182 0.03848</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1412 1.1412 1.1412</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_06_visual">
+        <pose>0.26847 0.32119 0.75205 -0.31806 0.22485 -0.03621</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0427 1.0427 1.0427</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_07_visual">
+        <pose>0.40592 0.33892 0.68765 -0.36195 0.54286 -0.10176</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0571 1.0571 1.0571</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_08_visual">
+        <pose>-0.32051 0.29878 0.68748 -0.58118 -0.33244 0.10026</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.195 1.195 1.195</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_09_visual">
+        <pose>0.17304 0.42429 0.54046 -0.66775 0.07157 -0.02483</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.129 1.129 1.129</scale></mesh></geometry>
+      </visual>
+      <visual name="cluster_04_tip_10_visual">
+        <pose>-0.29138 -0.02121 0.48286 0.33396 -0.55763 -0.09643</pose>
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0626 1.0626 1.0626</scale></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="cluster_04_sway_y_joint" type="revolute">
+      <parent>cluster_04_sway_intermediate_link</parent>
+      <child>cluster_04_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.38</lower><upper>0.38</upper><effort>12.0</effort><velocity>5.0</velocity></limit>
+        <dynamics><spring_reference>0.0</spring_reference><spring_stiffness>2.28</spring_stiffness><damping>0.528</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="bud_01_anchor_link">
+      <pose relative_to="cluster_03_link">-0.0908 -0.4801 1.00764 0.56693 -0.35484 -0.10437</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_01_ft_joint" type="fixed">
+      <parent>cluster_03_link</parent>
+      <child>bud_01_anchor_link</child>
+    </joint>
+    <link name="bud_01_link">
+      <pose relative_to="bud_01_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_01_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_01_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0459 1.0459 1.0459</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_01_anchor_link</anchor_link>
+      <child_link>bud_01_link</child_link>
+      <ft_joint>bud_01_ft_joint</ft_joint>
+      <item_id>bud_01</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_01</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_01_frame" attached_to="bud_01_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_02_anchor_link">
+      <pose relative_to="cluster_01_link">0.37459 -0.31366 1.00421 0.63904 0.20601 0.06838</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_02_ft_joint" type="fixed">
+      <parent>cluster_01_link</parent>
+      <child>bud_02_anchor_link</child>
+    </joint>
+    <link name="bud_02_link">
+      <pose relative_to="bud_02_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_02_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_02_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1144 1.1144 1.1144</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_02_anchor_link</anchor_link>
+      <child_link>bud_02_link</child_link>
+      <ft_joint>bud_02_ft_joint</ft_joint>
+      <item_id>bud_02</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_02</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_02_frame" attached_to="bud_02_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_03_anchor_link">
+      <pose relative_to="cluster_04_link">0.23654 -0.39352 0.99809 0.66253 0.10994 0.03785</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_03_ft_joint" type="fixed">
+      <parent>cluster_04_link</parent>
+      <child>bud_03_anchor_link</child>
+    </joint>
+    <link name="bud_03_link">
+      <pose relative_to="bud_03_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_03_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_03_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1831 1.1831 1.1831</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_03_anchor_link</anchor_link>
+      <child_link>bud_03_link</child_link>
+      <ft_joint>bud_03_ft_joint</ft_joint>
+      <item_id>bud_03</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_03</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_03_frame" attached_to="bud_03_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_04_anchor_link">
+      <pose relative_to="cluster_01_link">-0.2807 -0.18723 0.99525 0.22952 -0.59917 -0.07118</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_04_ft_joint" type="fixed">
+      <parent>cluster_01_link</parent>
+      <child>bud_04_anchor_link</child>
+    </joint>
+    <link name="bud_04_link">
+      <pose relative_to="bud_04_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_04_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_04_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1028 1.1028 1.1028</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_04_anchor_link</anchor_link>
+      <child_link>bud_04_link</child_link>
+      <ft_joint>bud_04_ft_joint</ft_joint>
+      <item_id>bud_04</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_04</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_04_frame" attached_to="bud_04_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_05_anchor_link">
+      <pose relative_to="cluster_04_link">-0.3427 0.40068 0.92968 -0.6512 -0.16413 0.05552</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_05_ft_joint" type="fixed">
+      <parent>cluster_04_link</parent>
+      <child>bud_05_anchor_link</child>
+    </joint>
+    <link name="bud_05_link">
+      <pose relative_to="bud_05_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_05_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_05_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1807 1.1807 1.1807</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_05_anchor_link</anchor_link>
+      <child_link>bud_05_link</child_link>
+      <ft_joint>bud_05_ft_joint</ft_joint>
+      <item_id>bud_05</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_05</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_05_frame" attached_to="bud_05_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="flower_01_anchor_link">
+      <pose relative_to="cluster_02_link">0.08236 -0.39554 0.92346 0.61923 0.25845 0.0831</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="flower_01_ft_joint" type="fixed">
+      <parent>cluster_02_link</parent>
+      <child>flower_01_anchor_link</child>
+    </joint>
+    <link name="flower_01_link">
+      <pose relative_to="flower_01_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0099 0 0 0</pose>
+        <mass>0.0035</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="flower_01_collision">
+        <pose>0 0 0.0099 0 0 0</pose>
+        <geometry><cylinder><radius>0.016</radius><length>0.022</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="flower_01_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/flower_archetype.glb</uri><scale>1.0384 1.0384 1.0384</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>flower_01_anchor_link</anchor_link>
+      <child_link>flower_01_link</child_link>
+      <ft_joint>flower_01_ft_joint</ft_joint>
+      <item_id>flower_01</item_id>
+      <item_type>flower</item_type>
+      <break_force_n>0.7</break_force_n>
+      <break_torque_nm>0.02</break_torque_nm>
+      <plastic_yield_n>0.2</plastic_yield_n>
+      <fracture_impulse_ns>0.02</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/flower_01</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="flower_01_frame" attached_to="flower_01_link"><pose>0 0 0.0121 0 0 0</pose></frame>
+
+    <link name="bud_06_anchor_link">
+      <pose relative_to="cluster_01_link">-0.11644 -0.14191 0.92034 0.1341 -0.10551 -0.00709</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_06_ft_joint" type="fixed">
+      <parent>cluster_01_link</parent>
+      <child>bud_06_anchor_link</child>
+    </joint>
+    <link name="bud_06_link">
+      <pose relative_to="bud_06_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_06_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_06_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1405 1.1405 1.1405</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_06_anchor_link</anchor_link>
+      <child_link>bud_06_link</child_link>
+      <ft_joint>bud_06_ft_joint</ft_joint>
+      <item_id>bud_06</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_06</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_06_frame" attached_to="bud_06_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_07_anchor_link">
+      <pose relative_to="cluster_02_link">-0.56768 -0.03343 0.9053 -0.32423 -0.56237 0.09441</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_07_ft_joint" type="fixed">
+      <parent>cluster_02_link</parent>
+      <child>bud_07_anchor_link</child>
+    </joint>
+    <link name="bud_07_link">
+      <pose relative_to="bud_07_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_07_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_07_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.1358 1.1358 1.1358</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_07_anchor_link</anchor_link>
+      <child_link>bud_07_link</child_link>
+      <ft_joint>bud_07_ft_joint</ft_joint>
+      <item_id>bud_07</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_07</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_07_frame" attached_to="bud_07_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_08_anchor_link">
+      <pose relative_to="cluster_02_link">-0.01031 -0.22859 0.90027 0.21403 0.00929 0.001</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_08_ft_joint" type="fixed">
+      <parent>cluster_02_link</parent>
+      <child>bud_08_anchor_link</child>
+    </joint>
+    <link name="bud_08_link">
+      <pose relative_to="bud_08_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_08_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_08_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0901 1.0901 1.0901</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_08_anchor_link</anchor_link>
+      <child_link>bud_08_link</child_link>
+      <ft_joint>bud_08_ft_joint</ft_joint>
+      <item_id>bud_08</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_08</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_08_frame" attached_to="bud_08_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+    <link name="bud_09_anchor_link">
+      <pose relative_to="cluster_03_link">0.06012 -0.29188 0.88268 0.22893 0.06118 0.00704</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>2e-6</ixx><iyy>2e-6</iyy><izz>2e-6</izz></inertia></inertial>
+    </link>
+    <joint name="bud_09_ft_joint" type="fixed">
+      <parent>cluster_03_link</parent>
+      <child>bud_09_anchor_link</child>
+    </joint>
+    <link name="bud_09_link">
+      <pose relative_to="bud_09_anchor_link">0 0 0 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0 0 0.0126 0 0 0</pose>
+        <mass>0.0025</mass>
+        <inertia><ixx>5e-6</ixx><iyy>5e-6</iyy><izz>5e-6</izz></inertia>
+      </inertial>
+      <collision name="bud_09_collision">
+        <pose>0 0 0.0126 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.028</length></cylinder></geometry>
+        <surface>
+          <contact><ode><kp>2600.0</kp><kd>22.0</kd><min_depth>0.0002</min_depth><soft_cfm>0.0035</soft_cfm><soft_erp>0.18</soft_erp></ode></contact>
+          <friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="bud_09_visual">
+        <geometry><mesh><uri>model://archetypes/meshes/bud_archetype.glb</uri><scale>1.0905 1.0905 1.0905</scale></mesh></geometry>
+      </visual>
+    </link>
+    <plugin filename="libjasmine_breakable_joint_system.so" name="jasmine_gz_plugins::BreakableJointSystem">
+      <anchor_link>bud_09_anchor_link</anchor_link>
+      <child_link>bud_09_link</child_link>
+      <ft_joint>bud_09_ft_joint</ft_joint>
+      <item_id>bud_09</item_id>
+      <item_type>bud</item_type>
+      <break_force_n>1.5</break_force_n>
+      <break_torque_nm>0.03</break_torque_nm>
+      <plastic_yield_n>0.35</plastic_yield_n>
+      <fracture_impulse_ns>0.035</fracture_impulse_ns>
+      <min_hold_ms>15.0</min_hold_ms>
+      <startup_grace_s>1.5</startup_grace_s>
+      <require_pinch>false</require_pinch>
+      <detach_topic>/jasmine_farm/variant_04_brk/detach/bud_09</detach_topic>
+      <status_topic>/jasmine_farm/detached_events</status_topic>
+      <pinch_topic>/jasmine_farm/pinch_state</pinch_topic>
+    </plugin>
+    <frame name="bud_09_frame" attached_to="bud_09_link"><pose>0 0 0.0154 0 0 0</pose></frame>
+
+  </model>
+</sdf>
