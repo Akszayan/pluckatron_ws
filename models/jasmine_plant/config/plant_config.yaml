@@ -1,0 +1,59 @@
+# Master Configuration for Procedural Jasmine Plant (Jasminum sambac)
+# Edit these parameters or pass CLI overrides (--seed, --bud-break-force, etc.)
+# to generate randomized plants for Gazebo manipulation & wind experiments.
+
+generation:
+  seed: 42
+  num_primary_branches: 9        # Rich multi-branch canopy with dense bud clusters
+  branch_height_min_m: 0.185
+  branch_height_max_m: 0.240
+  branch_lean_min_m: 0.045
+  branch_lean_max_m: 0.105
+  lateral_shoot_prob: 0.92
+  cyme_buds_only_prob: 0.55
+  buds_per_cyme_min: 4
+  buds_per_cyme_max: 6
+  flower_vs_bud_prob: 0.22       # Higher bud density across reachable front cymes
+
+branch_compliance:
+  # 2-axis spring-damper revolute joint at each branch root for wind & pluck deformation
+  spring_stiffness_nm_rad: 0.26
+  damping_nms_rad: 0.080
+  joint_limit_rad: 0.42          # +/- ~24 degrees compliant bend limit
+  branch_mass_kg: 0.028
+
+detachment:
+  # Research-grounded Jasmine (Jasminum sambac) pedicel shear & compressive fracture thresholds
+  bud_break_force_n: 1.50        # ~1.5 N pedicel detachment force for unopened jasmine buds (MDPI/JFAPS)
+  bud_break_torque_nm: 0.030
+  bud_plastic_yield_n: 0.35      # Elastic->plastic tissue yield onset (N)
+  bud_fracture_impulse_ns: 0.035 # Accumulated ductile plastic impulse (N*s) for stem shear fracture
+  flower_break_force_n: 0.70     # ~0.7 N detachment force for fully opened jasmine flowers
+  flower_break_torque_nm: 0.020
+  flower_plastic_yield_n: 0.20
+  flower_fracture_impulse_ns: 0.020
+  min_hold_ms: 15                # Duration force stays above cut threshold
+  startup_grace_s: 1.5           # Physics settle grace window at sim startup
+
+pluckable_physics:
+  bud_mass_kg: 0.0025
+  flower_mass_kg: 0.0035
+  anchor_mass_kg: 0.001
+  bud_collision_radius_m: 0.0075
+  bud_collision_length_m: 0.026
+  bud_contact_kp: 3200.0         # Viscoelastic plant stem tissue stiffness (N/m)
+  bud_contact_kd: 28.0           # Contact damping preventing gripper jitter
+  bud_min_depth_m: 0.0002        # 0.2 mm threshold so thin stems trigger instant contact
+  bud_soft_cfm: 0.0035           # Constraint compliance allowing ~1.5-2.5 mm tissue compression
+  bud_soft_erp: 0.18             # Smooth viscoelastic tissue relaxation
+  flower_collision_radius_m: 0.015
+  flower_collision_length_m: 0.020
+  flower_contact_kp: 1600.0      # Softer open corolla petal tissue compliance
+  flower_contact_kd: 18.0
+  flower_min_depth_m: 0.0002
+  flower_soft_cfm: 0.0040
+  flower_soft_erp: 0.15
+
+wind:
+  enable_wind_on_branches: true
+  enable_wind_on_pluckables: true

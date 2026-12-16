@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<robot name="jasmine_plant">
+  <link name="pot_link">
+    <inertial><origin xyz="0 0 0.065" rpy="0 0 0"/><mass value="0.85"/><inertia ixx="0.0026" ixy="0" ixz="0" iyy="0.0026" iyz="0" izz="0.0024"/></inertial>
+    <visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/pot.glb"/></geometry></visual>
+    <visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/soil.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0625" rpy="0 0 0"/><geometry><cylinder radius="0.078" length="0.125"/></geometry></collision>
+  </link>
+  <link name="stem_link"><visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/stems.glb"/></geometry></visual></link>
+  <joint name="pot_to_stem_joint" type="fixed"><parent link="pot_link"/><child link="stem_link"/></joint>
+  <link name="leaf_link"><visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/leaves.glb"/></geometry></visual></link>
+  <joint name="stem_to_leaf_joint" type="fixed"><parent link="stem_link"/><child link="leaf_link"/></joint>
+  <link name="calyx_sepals_link"><visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/calyx_sepals.glb"/></geometry></visual></link>
+  <joint name="stem_to_calyx_joint" type="fixed"><parent link="stem_link"/><child link="calyx_sepals_link"/></joint>
+  <link name="corolla_tube_link"><visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/corolla_tubes.glb"/></geometry></visual></link>
+  <joint name="calyx_to_tube_joint" type="fixed"><parent link="calyx_sepals_link"/><child link="corolla_tube_link"/></joint>
+  <link name="bud_link"><visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/buds.glb"/></geometry></visual></link>
+  <joint name="tube_to_bud_joint" type="fixed"><parent link="corolla_tube_link"/><child link="bud_link"/></joint>
+  <link name="flower_link"><visual><geometry><mesh filename="model://jasmine_plant/meshes/parts/flowers.glb"/></geometry></visual></link>
+  <joint name="tube_to_flower_joint" type="fixed"><parent link="corolla_tube_link"/><child link="flower_link"/></joint>
+  <link name="bud_01_frame"/>
+  <joint name="bud_01_frame_joint" type="fixed"><origin xyz="-0.00938 -0.05879 0.29795" rpy="0.32243 0.11917 0.0194"/><parent link="bud_link"/><child link="bud_01_frame"/></joint>
+  <link name="bud_02_frame"/>
+  <joint name="bud_02_frame_joint" type="fixed"><origin xyz="0.00442 -0.05245 0.28378" rpy="0.25687 0.67171 0.0901"/><parent link="bud_link"/><child link="bud_02_frame"/></joint>
+  <link name="bud_03_frame"/>
+  <joint name="bud_03_frame_joint" type="fixed"><origin xyz="-0.00638 -0.0463 0.29157" rpy="-0.0088 0.24701 -0.00109"/><parent link="bud_link"/><child link="bud_03_frame"/></joint>
+  <link name="bud_04_frame"/>
+  <joint name="bud_04_frame_joint" type="fixed"><origin xyz="-0.02069 -0.0487 0.29678" rpy="0.06012 -0.18671 -0.00563"/><parent link="bud_link"/><child link="bud_04_frame"/></joint>
+  <link name="bud_05_frame"/>
+  <joint name="bud_05_frame_joint" type="fixed"><origin xyz="-0.02507 -0.05939 0.28481" rpy="0.50055 -0.39308 -0.10171"/><parent link="bud_link"/><child link="bud_05_frame"/></joint>
+  <link name="bud_06_frame"/>
+  <joint name="bud_06_frame_joint" type="fixed"><origin xyz="-0.0116 -0.07039 0.2839" rpy="0.81338 0.07281 0.03137"/><parent link="bud_link"/><child link="bud_06_frame"/></joint>
+  <link name="bud_07_frame"/>
+  <joint name="bud_07_frame_joint" type="fixed"><origin xyz="0.00139 -0.06279 0.28117" rpy="0.68645 0.54126 0.19765"/><parent link="bud_link"/><child link="bud_07_frame"/></joint>
+  <link name="bud_08_frame"/>
+  <joint name="bud_08_frame_joint" type="fixed"><origin xyz="-0.07818 0.02197 0.38626" rpy="-0.0354 -0.14176 0.00251"/><parent link="bud_link"/><child link="bud_08_frame"/></joint>
+  <link name="bud_09_frame"/>
+  <joint name="bud_09_frame_joint" type="fixed"><origin xyz="-0.06563 0.03011 0.37656" rpy="-0.34457 0.26007 -0.0455"/><parent link="bud_link"/><child link="bud_09_frame"/></joint>
+  <link name="bud_10_frame"/>
+  <joint name="bud_10_frame_joint" type="fixed"><origin xyz="-0.08233 0.03129 0.37525" rpy="-0.40202 -0.33044 0.06792"/><parent link="bud_link"/><child link="bud_10_frame"/></joint>
+  <link name="bud_11_frame"/>
+  <joint name="bud_11_frame_joint" type="fixed"><origin xyz="-0.09194 0.02305 0.37328" rpy="-0.10211 -0.68628 0.03651"/><parent link="bud_link"/><child link="bud_11_frame"/></joint>
+  <link name="bud_12_frame"/>
+  <joint name="bud_12_frame_joint" type="fixed"><origin xyz="-0.0876 0.01367 0.38061" rpy="0.2281 -0.43797 -0.05097"/><parent link="bud_link"/><child link="bud_12_frame"/></joint>
+  <link name="bud_13_frame"/>
+  <joint name="bud_13_frame_joint" type="fixed"><origin xyz="-0.07373 0.00935 0.38102" rpy="0.35428 -0.02089 -0.00374"/><parent link="bud_link"/><child link="bud_13_frame"/></joint>
+  <link name="bud_14_frame"/>
+  <joint name="bud_14_frame_joint" type="fixed"><origin xyz="-0.05884 0.01738 0.38317" rpy="0.10066 0.40644 0.02076"/><parent link="bud_link"/><child link="bud_14_frame"/></joint>
+  <link name="bud_15_frame"/>
+  <joint name="bud_15_frame_joint" type="fixed"><origin xyz="-0.02423 -0.12302 0.3449" rpy="0.7037 -0.01177 -0.00432"/><parent link="bud_link"/><child link="bud_15_frame"/></joint>
+  <link name="bud_16_frame"/>
+  <joint name="bud_16_frame_joint" type="fixed"><origin xyz="-0.00896 -0.12085 0.34237" rpy="0.70306 0.43411 0.16141"/><parent link="bud_link"/><child link="bud_16_frame"/></joint>
+  <link name="bud_17_frame"/>
+  <joint name="bud_17_frame_joint" type="fixed"><origin xyz="-0.00176 -0.11011 0.34394" rpy="0.3662 0.66966 0.12868"/><parent link="bud_link"/><child link="bud_17_frame"/></joint>
+  <link name="bud_18_frame"/>
+  <joint name="bud_18_frame_joint" type="fixed"><origin xyz="-0.01168 -0.09946 0.34788" rpy="-0.02254 0.38477 -0.00439"/><parent link="bud_link"/><child link="bud_18_frame"/></joint>
+  <link name="bud_19_frame"/>
+  <joint name="bud_19_frame_joint" type="fixed"><origin xyz="-0.02923 -0.0955 0.3473" rpy="-0.1565 -0.18011 0.01416"/><parent link="bud_link"/><child link="bud_19_frame"/></joint>
+  <link name="bud_20_frame"/>
+  <joint name="bud_20_frame_joint" type="fixed"><origin xyz="-0.03545 -0.11095 0.34716" rpy="0.35428 -0.35739 -0.06465"/><parent link="bud_link"/><child link="bud_20_frame"/></joint>
+  <link name="bud_21_frame"/>
+  <joint name="bud_21_frame_joint" type="fixed"><origin xyz="-0.07383 -0.05755 0.33406" rpy="0.44042 -0.46297 -0.10542"/><parent link="bud_link"/><child link="bud_21_frame"/></joint>
+  <link name="bud_22_frame"/>
+  <joint name="bud_22_frame_joint" type="fixed"><origin xyz="-0.05418 -0.05673 0.33952" rpy="0.34699 0.16842 0.02958"/><parent link="bud_link"/><child link="bud_22_frame"/></joint>
+  <link name="bud_23_frame"/>
+  <joint name="bud_23_frame_joint" type="fixed"><origin xyz="0.07975 -0.01432 0.30719" rpy="-0.14786 0.31066 -0.0232"/><parent link="bud_link"/><child link="bud_23_frame"/></joint>
+  <link name="bud_24_frame"/>
+  <joint name="bud_24_frame_joint" type="fixed"><origin xyz="0.09163 -0.02216 0.29558" rpy="0.11718 0.78587 0.04862"/><parent link="bud_link"/><child link="bud_24_frame"/></joint>
+  <link name="bud_25_frame"/>
+  <joint name="bud_25_frame_joint" type="fixed"><origin xyz="0.08671 -0.00641 0.29651" rpy="-0.50119 0.58932 -0.15506"/><parent link="bud_link"/><child link="bud_25_frame"/></joint>
+  <link name="bud_26_frame"/>
+  <joint name="bud_26_frame_joint" type="fixed"><origin xyz="0.06876 -0.00346 0.30322" rpy="-0.48265 0.00609 -0.0015"/><parent link="bud_link"/><child link="bud_26_frame"/></joint>
+  <link name="bud_27_frame"/>
+  <joint name="bud_27_frame_joint" type="fixed"><origin xyz="0.0671 -0.01967 0.3071" rpy="0.00616 -0.04233 -0.00013"/><parent link="bud_link"/><child link="bud_27_frame"/></joint>
+  <link name="bud_28_frame"/>
+  <joint name="bud_28_frame_joint" type="fixed"><origin xyz="0.07597 -0.0265 0.30321" rpy="0.22663 0.23255 0.02658"/><parent link="bud_link"/><child link="bud_28_frame"/></joint>
+  <link name="bud_29_frame"/>
+  <joint name="bud_29_frame_joint" type="fixed"><origin xyz="0.06717 -0.11863 0.35805" rpy="0.13208 0.31751 0.02118"/><parent link="bud_link"/><child link="bud_29_frame"/></joint>
+  <link name="bud_30_frame"/>
+  <joint name="bud_30_frame_joint" type="fixed"><origin xyz="0.06251 -0.1296 0.34642" rpy="0.55345 0.25001 0.07135"/><parent link="bud_link"/><child link="bud_30_frame"/></joint>
+  <link name="bud_31_frame"/>
+  <joint name="bud_31_frame_joint" type="fixed"><origin xyz="0.07783 -0.11758 0.34587" rpy="0.15422 0.73416 0.0594"/><parent link="bud_link"/><child link="bud_31_frame"/></joint>
+  <link name="bud_32_frame"/>
+  <joint name="bud_32_frame_joint" type="fixed"><origin xyz="0.06738 -0.0993 0.35272" rpy="-0.42056 0.3444 -0.07421"/><parent link="bud_link"/><child link="bud_32_frame"/></joint>
+  <link name="bud_33_frame"/>
+  <joint name="bud_33_frame_joint" type="fixed"><origin xyz="0.04833 -0.11816 0.35598" rpy="0.12675 -0.17861 -0.01136"/><parent link="bud_link"/><child link="bud_33_frame"/></joint>
+  <link name="bud_34_frame"/>
+  <joint name="bud_34_frame_joint" type="fixed"><origin xyz="-0.00688 -0.12973 0.35756" rpy="0.27947 0.00015 2e-05"/><parent link="bud_link"/><child link="bud_34_frame"/></joint>
+  <link name="bud_35_frame"/>
+  <joint name="bud_35_frame_joint" type="fixed"><origin xyz="-0.01014 -0.1158 0.34733" rpy="-0.08231 -0.10856 0.00447"/><parent link="bud_link"/><child link="bud_35_frame"/></joint>
+  <link name="bud_36_frame"/>
+  <joint name="bud_36_frame_joint" type="fixed"><origin xyz="-0.01785 -0.12271 0.34429" rpy="0.1654 -0.38473 -0.03229"/><parent link="bud_link"/><child link="bud_36_frame"/></joint>
+  <link name="bud_37_frame"/>
+  <joint name="bud_37_frame_joint" type="fixed"><origin xyz="-0.01531 -0.13558 0.34332" rpy="0.59284 -0.26521 -0.08143"/><parent link="bud_link"/><child link="bud_37_frame"/></joint>
+  <link name="bud_38_frame"/>
+  <joint name="bud_38_frame_joint" type="fixed"><origin xyz="-0.00606 -0.14093 0.34542" rpy="0.68381 0.02324 0.00827"/><parent link="bud_link"/><child link="bud_38_frame"/></joint>
+  <link name="bud_39_frame"/>
+  <joint name="bud_39_frame_joint" type="fixed"><origin xyz="0.00568 -0.12972 0.34369" rpy="0.41393 0.41525 0.08841"/><parent link="bud_link"/><child link="bud_39_frame"/></joint>
+  <link name="bud_40_frame"/>
+  <joint name="bud_40_frame_joint" type="fixed"><origin xyz="0.00268 -0.12186 0.34789" rpy="0.11847 0.30402 0.01817"/><parent link="bud_link"/><child link="bud_40_frame"/></joint>
+  <link name="bud_41_frame"/>
+  <joint name="bud_41_frame_joint" type="fixed"><origin xyz="0.06615 0.03733 0.29162" rpy="-0.28865 0.18798 -0.0274"/><parent link="bud_link"/><child link="bud_41_frame"/></joint>
+  <link name="bud_42_frame"/>
+  <joint name="bud_42_frame_joint" type="fixed"><origin xyz="0.07787 0.03115 0.2827" rpy="-0.16518 0.60178 -0.05136"/><parent link="bud_link"/><child link="bud_42_frame"/></joint>
+  <link name="bud_43_frame"/>
+  <joint name="bud_43_frame_joint" type="fixed"><origin xyz="0.06849 0.04815 0.28356" rpy="-0.65585 0.26284 -0.08988"/><parent link="bud_link"/><child link="bud_43_frame"/></joint>
+  <link name="bud_44_frame"/>
+  <joint name="bud_44_frame_joint" type="fixed"><origin xyz="0.05121 0.04345 0.28098" rpy="-0.58515 -0.25054 0.07583"/><parent link="bud_link"/><child link="bud_44_frame"/></joint>
+  <link name="bud_45_frame"/>
+  <joint name="bud_45_frame_joint" type="fixed"><origin xyz="0.06061 0.02341 0.28496" rpy="0.10938 0.05458 0.00299"/><parent link="bud_link"/><child link="bud_45_frame"/></joint>
+  <link name="bud_46_frame"/>
+  <joint name="bud_46_frame_joint" type="fixed"><origin xyz="0.11841 0.0003 0.36342" rpy="-0.62144 0.1669 -0.05371"/><parent link="bud_link"/><child link="bud_46_frame"/></joint>
+  <link name="bud_47_frame"/>
+  <joint name="bud_47_frame_joint" type="fixed"><origin xyz="0.10939 -0.01671 0.37112" rpy="-0.0821 -0.09104 0.00374"/><parent link="bud_link"/><child link="bud_47_frame"/></joint>
+  <link name="bud_48_frame"/>
+  <joint name="bud_48_frame_joint" type="fixed"><origin xyz="0.13005 -0.00999 0.35923" rpy="-0.3874 0.59834 -0.12085"/><parent link="bud_link"/><child link="bud_48_frame"/></joint>
+  <link name="bud_49_frame"/>
+  <joint name="bud_49_frame_joint" type="fixed"><origin xyz="0.05397 -0.05695 0.35491" rpy="-0.16308 -0.05401 0.00441"/><parent link="bud_link"/><child link="bud_49_frame"/></joint>
+  <link name="bud_50_frame"/>
+  <joint name="bud_50_frame_joint" type="fixed"><origin xyz="0.0459 -0.06382 0.35129" rpy="0.06164 -0.33878 -0.01054"/><parent link="bud_link"/><child link="bud_50_frame"/></joint>
+  <link name="bud_51_frame"/>
+  <joint name="bud_51_frame_joint" type="fixed"><origin xyz="0.05491 -0.08128 0.35062" rpy="0.61624 -0.02361 -0.00751"/><parent link="bud_link"/><child link="bud_51_frame"/></joint>
+  <link name="bud_52_frame"/>
+  <joint name="bud_52_frame_joint" type="fixed"><origin xyz="0.06324 -0.07667 0.3454" rpy="0.58798 0.28012 0.08532"/><parent link="bud_link"/><child link="bud_52_frame"/></joint>
+  <link name="bud_53_frame"/>
+  <joint name="bud_53_frame_joint" type="fixed"><origin xyz="0.06355 -0.05384 0.3537" rpy="-0.26756 0.24628 -0.03331"/><parent link="bud_link"/><child link="bud_53_frame"/></joint>
+  <link name="bud_54_frame"/>
+  <joint name="bud_54_frame_joint" type="fixed"><origin xyz="0.12458 0.06236 0.35542" rpy="-0.28122 0.19909 -0.02827"/><parent link="bud_link"/><child link="bud_54_frame"/></joint>
+  <link name="bud_55_frame"/>
+  <joint name="bud_55_frame_joint" type="fixed"><origin xyz="0.13457 0.05376 0.35016" rpy="-0.05074 0.52741 -0.0137"/><parent link="bud_link"/><child link="bud_55_frame"/></joint>
+  <link name="bud_56_frame"/>
+  <joint name="bud_56_frame_joint" type="fixed"><origin xyz="0.13029 0.07484 0.3433" rpy="-0.7789 0.38575 -0.15997"/><parent link="bud_link"/><child link="bud_56_frame"/></joint>
+  <link name="bud_57_frame"/>
+  <joint name="bud_57_frame_joint" type="fixed"><origin xyz="0.11415 0.06824 0.34545" rpy="-0.5685 -0.10337 0.03023"/><parent link="bud_link"/><child link="bud_57_frame"/></joint>
+  <link name="bud_58_frame"/>
+  <joint name="bud_58_frame_joint" type="fixed"><origin xyz="0.11739 0.05179 0.3502" rpy="0.01556 0.00547 4e-05"/><parent link="bud_link"/><child link="bud_58_frame"/></joint>
+  <link name="bud_59_frame"/>
+  <joint name="bud_59_frame_joint" type="fixed"><origin xyz="0.11699 -0.00384 0.3485" rpy="0.01079 0.28637 0.00156"/><parent link="bud_link"/><child link="bud_59_frame"/></joint>
+  <link name="bud_60_frame"/>
+  <joint name="bud_60_frame_joint" type="fixed"><origin xyz="0.10815 0.00443 0.34771" rpy="-0.24098 0.02641 -0.0032"/><parent link="bud_link"/><child link="bud_60_frame"/></joint>
+  <link name="bud_61_frame"/>
+  <joint name="bud_61_frame_joint" type="fixed"><origin xyz="0.10254 -0.01117 0.34351" rpy="0.2677 -0.16142 -0.02178"/><parent link="bud_link"/><child link="bud_61_frame"/></joint>
+  <link name="bud_62_frame"/>
+  <joint name="bud_62_frame_joint" type="fixed"><origin xyz="0.12521 -0.01168 0.3438" rpy="0.28162 0.54681 0.07946"/><parent link="bud_link"/><child link="bud_62_frame"/></joint>
+  <link name="bud_63_frame"/>
+  <joint name="bud_63_frame_joint" type="fixed"><origin xyz="0.12116 0.00458 0.34018" rpy="-0.31578 0.49116 -0.07977"/><parent link="bud_link"/><child link="bud_63_frame"/></joint>
+  <link name="bud_64_frame"/>
+  <joint name="bud_64_frame_joint" type="fixed"><origin xyz="-0.05466 0.08041 0.29789" rpy="-0.16158 -0.30392 0.0248"/><parent link="bud_link"/><child link="bud_64_frame"/></joint>
+  <link name="bud_65_frame"/>
+  <joint name="bud_65_frame_joint" type="fixed"><origin xyz="-0.04399 0.06683 0.29356" rpy="0.239 -0.02355 -0.00283"/><parent link="bud_link"/><child link="bud_65_frame"/></joint>
+  <link name="bud_66_frame"/>
+  <joint name="bud_66_frame_joint" type="fixed"><origin xyz="-0.03442 0.08063 0.29454" rpy="-0.18455 0.25925 -0.02413"/><parent link="bud_link"/><child link="bud_66_frame"/></joint>
+  <link name="bud_67_frame"/>
+  <joint name="bud_67_frame_joint" type="fixed"><origin xyz="-0.04571 0.09271 0.29129" rpy="-0.55379 -0.07164 0.02037"/><parent link="bud_link"/><child link="bud_67_frame"/></joint>
+  <link name="bud_68_frame"/>
+  <joint name="bud_68_frame_joint" type="fixed"><origin xyz="-0.06004 0.08798 0.2868" rpy="-0.49522 -0.53641 0.13873"/><parent link="bud_link"/><child link="bud_68_frame"/></joint>
+  <link name="bud_69_frame"/>
+  <joint name="bud_69_frame_joint" type="fixed"><origin xyz="-0.06643 0.079 0.28579" rpy="-0.18448 -0.76285 0.07417"/><parent link="bud_link"/><child link="bud_69_frame"/></joint>
+  <link name="bud_70_frame"/>
+  <joint name="bud_70_frame_joint" type="fixed"><origin xyz="-0.06188 0.069 0.28861" rpy="0.20483 -0.60003 -0.06356"/><parent link="bud_link"/><child link="bud_70_frame"/></joint>
+  <link name="bud_71_frame"/>
+  <joint name="bud_71_frame_joint" type="fixed"><origin xyz="0.01058 0.15618 0.36486" rpy="-0.32473 -0.11252 0.01845"/><parent link="bud_link"/><child link="bud_71_frame"/></joint>
+  <link name="bud_72_frame"/>
+  <joint name="bud_72_frame_joint" type="fixed"><origin xyz="0.00399 0.1445 0.36342" rpy="0.00506 -0.31454 -0.0008"/><parent link="bud_link"/><child link="bud_72_frame"/></joint>
+  <link name="bud_73_frame"/>
+  <joint name="bud_73_frame_joint" type="fixed"><origin xyz="0.02168 0.14145 0.36228" rpy="0.10133 0.21729 0.01106"/><parent link="bud_link"/><child link="bud_73_frame"/></joint>
+  <link name="bud_74_frame"/>
+  <joint name="bud_74_frame_joint" type="fixed"><origin xyz="0.02636 0.15714 0.3579" rpy="-0.42928 0.37204 -0.08201"/><parent link="bud_link"/><child link="bud_74_frame"/></joint>
+  <link name="bud_75_frame"/>
+  <joint name="bud_75_frame_joint" type="fixed"><origin xyz="0.01828 0.16763 0.35119" rpy="-0.84088 0.11706 -0.05238"/><parent link="bud_link"/><child link="bud_75_frame"/></joint>
+  <link name="bud_76_frame"/>
+  <joint name="bud_76_frame_joint" type="fixed"><origin xyz="-0.00029 0.15692 0.35373" rpy="-0.48806 -0.5193 0.1321"/><parent link="bud_link"/><child link="bud_76_frame"/></joint>
+  <link name="bud_77_frame"/>
+  <joint name="bud_77_frame_joint" type="fixed"><origin xyz="0.06226 0.10114 0.34668" rpy="-0.23807 0.14652 -0.01756"/><parent link="bud_link"/><child link="bud_77_frame"/></joint>
+  <link name="bud_78_frame"/>
+  <joint name="bud_78_frame_joint" type="fixed"><origin xyz="0.0739 0.08778 0.33749" rpy="0.15018 0.54531 0.04206"/><parent link="bud_link"/><child link="bud_78_frame"/></joint>
+  <link name="bud_79_frame"/>
+  <joint name="bud_79_frame_joint" type="fixed"><origin xyz="0.07033 0.10309 0.33531" rpy="-0.40066 0.45229 -0.09337"/><parent link="bud_link"/><child link="bud_79_frame"/></joint>
+  <link name="bud_80_frame"/>
+  <joint name="bud_80_frame_joint" type="fixed"><origin xyz="0.06115 0.11136 0.33598" rpy="-0.62546 0.13785 -0.04464"/><parent link="bud_link"/><child link="bud_80_frame"/></joint>
+  <link name="bud_81_frame"/>
+  <joint name="bud_81_frame_joint" type="fixed"><origin xyz="0.04607 0.10729 0.3378" rpy="-0.49049 -0.31393 0.07918"/><parent link="bud_link"/><child link="bud_81_frame"/></joint>
+  <link name="bud_82_frame"/>
+  <joint name="bud_82_frame_joint" type="fixed"><origin xyz="0.05177 0.09222 0.34202" rpy="-0.00509 -0.14562 0.00037"/><parent link="bud_link"/><child link="bud_82_frame"/></joint>
+  <link name="bud_83_frame"/>
+  <joint name="bud_83_frame_joint" type="fixed"><origin xyz="0.06331 0.08869 0.33686" rpy="0.12141 0.23738 0.0145"/><parent link="bud_link"/><child link="bud_83_frame"/></joint>
+  <link name="bud_84_frame"/>
+  <joint name="bud_84_frame_joint" type="fixed"><origin xyz="-0.08654 0.12836 0.36368" rpy="0.06597 -0.77769 -0.02704"/><parent link="bud_link"/><child link="bud_84_frame"/></joint>
+  <link name="bud_85_frame"/>
+  <joint name="bud_85_frame_joint" type="fixed"><origin xyz="-0.07409 0.12149 0.36571" rpy="0.31668 -0.38421 -0.06209"/><parent link="bud_link"/><child link="bud_85_frame"/></joint>
+  <link name="bud_86_frame"/>
+  <joint name="bud_86_frame_joint" type="fixed"><origin xyz="-0.06474 0.12743 0.3695" rpy="0.08434 -0.05378 -0.00227"/><parent link="bud_link"/><child link="bud_86_frame"/></joint>
+  <link name="bud_87_frame"/>
+  <joint name="bud_87_frame_joint" type="fixed"><origin xyz="-0.0568 0.13929 0.36476" rpy="-0.36082 0.23475 -0.04301"/><parent link="bud_link"/><child link="bud_87_frame"/></joint>
+  <link name="bud_88_frame"/>
+  <joint name="bud_88_frame_joint" type="fixed"><origin xyz="0.00612 0.12118 0.35337" rpy="-0.27325 0.00711 -0.00098"/><parent link="bud_link"/><child link="bud_88_frame"/></joint>
+  <link name="bud_89_frame"/>
+  <joint name="bud_89_frame_joint" type="fixed"><origin xyz="-0.00739 0.11519 0.34966" rpy="-0.11106 -0.42235 0.02383"/><parent link="bud_link"/><child link="bud_89_frame"/></joint>
+  <link name="bud_90_frame"/>
+  <joint name="bud_90_frame_joint" type="fixed"><origin xyz="0.0091 0.1089 0.35601" rpy="0.08435 0.08986 0.00379"/><parent link="bud_link"/><child link="bud_90_frame"/></joint>
+  <link name="bud_91_frame"/>
+  <joint name="bud_91_frame_joint" type="fixed"><origin xyz="-0.00234 0.13359 0.34307" rpy="-0.7611 -0.25587 0.10283"/><parent link="bud_link"/><child link="bud_91_frame"/></joint>
+  <link name="bud_92_frame"/>
+  <joint name="bud_92_frame_joint" type="fixed"><origin xyz="-0.07529 0.07283 0.27836" rpy="-0.3065 0.06383 -0.00986"/><parent link="bud_link"/><child link="bud_92_frame"/></joint>
+  <link name="bud_93_frame"/>
+  <joint name="bud_93_frame_joint" type="fixed"><origin xyz="-0.09295 0.07596 0.2694" rpy="-0.5246 -0.53445 0.14674"/><parent link="bud_link"/><child link="bud_93_frame"/></joint>
+  <link name="bud_94_frame"/>
+  <joint name="bud_94_frame_joint" type="fixed"><origin xyz="-0.10186 0.06446 0.26989" rpy="-0.07118 -0.80986 0.03052"/><parent link="bud_link"/><child link="bud_94_frame"/></joint>
+  <link name="bud_95_frame"/>
+  <joint name="bud_95_frame_joint" type="fixed"><origin xyz="-0.09025 0.05447 0.27328" rpy="0.30363 -0.43165 -0.06706"/><parent link="bud_link"/><child link="bud_95_frame"/></joint>
+  <link name="bud_96_frame"/>
+  <joint name="bud_96_frame_joint" type="fixed"><origin xyz="-0.07478 0.06244 0.27823" rpy="0.01158 0.08321 0.00048"/><parent link="bud_link"/><child link="bud_96_frame"/></joint>
+  <link name="bud_97_frame"/>
+  <joint name="bud_97_frame_joint" type="fixed"><origin xyz="0.09718 -0.03505 0.27185" rpy="0.13192 0.34588 0.02308"/><parent link="bud_link"/><child link="bud_97_frame"/></joint>
+  <link name="bud_98_frame"/>
+  <joint name="bud_98_frame_joint" type="fixed"><origin xyz="0.1079 -0.02256 0.26409" rpy="-0.34694 0.72786 -0.13329"/><parent link="bud_link"/><child link="bud_98_frame"/></joint>
+  <link name="bud_99_frame"/>
+  <joint name="bud_99_frame_joint" type="fixed"><origin xyz="0.09342 -0.01868 0.27547" rpy="-0.34091 0.20133 -0.03477"/><parent link="bud_link"/><child link="bud_99_frame"/></joint>
+  <link name="bud_100_frame"/>
+  <joint name="bud_100_frame_joint" type="fixed"><origin xyz="0.08575 -0.03251 0.27239" rpy="0.04965 -0.00595 -0.00015"/><parent link="bud_link"/><child link="bud_100_frame"/></joint>
+  <link name="bud_101_frame"/>
+  <joint name="bud_101_frame_joint" type="fixed"><origin xyz="0.08973 -0.04578 0.26804" rpy="0.50045 0.12211 0.03124"/><parent link="bud_link"/><child link="bud_101_frame"/></joint>
+  <link name="bud_102_frame"/>
+  <joint name="bud_102_frame_joint" type="fixed"><origin xyz="0.10546 -0.04234 0.26438" rpy="0.45217 0.64243 0.15277"/><parent link="bud_link"/><child link="bud_102_frame"/></joint>
+  <link name="flower_01_frame"/>
+  <joint name="flower_01_frame_joint" type="fixed"><origin xyz="-0.02049 -0.11046 0.34828" rpy="0.32773 0.10316 0.01707"/><parent link="flower_link"/><child link="flower_01_frame"/></joint>
+  <link name="flower_02_frame"/>
+  <joint name="flower_02_frame_joint" type="fixed"><origin xyz="-0.06479 -0.04951 0.34194" rpy="0.11826 -0.14822 -0.00879"/><parent link="flower_link"/><child link="flower_02_frame"/></joint>
+  <link name="flower_03_frame"/>
+  <joint name="flower_03_frame_joint" type="fixed"><origin xyz="-0.05331 -0.04263 0.34359" rpy="-0.08287 0.18191 -0.00756"/><parent link="flower_link"/><child link="flower_03_frame"/></joint>
+  <link name="flower_04_frame"/>
+  <joint name="flower_04_frame_joint" type="fixed"><origin xyz="-0.07457 -0.0356 0.33449" rpy="-0.36657 -0.48986 0.0926"/><parent link="flower_link"/><child link="flower_04_frame"/></joint>
+  <link name="flower_05_frame"/>
+  <joint name="flower_05_frame_joint" type="fixed"><origin xyz="0.12449 -0.01524 0.37096" rpy="-0.12347 0.32086 -0.02"/><parent link="flower_link"/><child link="flower_05_frame"/></joint>
+  <link name="flower_06_frame"/>
+  <joint name="flower_06_frame_joint" type="fixed"><origin xyz="0.11916 -0.03157 0.36647" rpy="0.36868 0.19423 0.03633"/><parent link="flower_link"/><child link="flower_06_frame"/></joint>
+  <link name="flower_07_frame"/>
+  <joint name="flower_07_frame_joint" type="fixed"><origin xyz="0.13343 -0.02367 0.35733" rpy="0.1836 0.75424 0.07289"/><parent link="flower_link"/><child link="flower_07_frame"/></joint>
+  <link name="flower_08_frame"/>
+  <joint name="flower_08_frame_joint" type="fixed"><origin xyz="0.06055 -0.06722 0.35756" rpy="0.14914 0.14033 0.0105"/><parent link="flower_link"/><child link="flower_08_frame"/></joint>
+  <link name="flower_09_frame"/>
+  <joint name="flower_09_frame_joint" type="fixed"><origin xyz="0.0746 -0.06569 0.34526" rpy="0.16345 0.71012 0.06072"/><parent link="flower_link"/><child link="flower_09_frame"/></joint>
+  <link name="flower_10_frame"/>
+  <joint name="flower_10_frame_joint" type="fixed"><origin xyz="-0.07368 0.13719 0.37582" rpy="-0.19994 -0.28062 0.02833"/><parent link="flower_link"/><child link="flower_10_frame"/></joint>
+  <link name="flower_11_frame"/>
+  <joint name="flower_11_frame_joint" type="fixed"><origin xyz="-0.06482 0.14672 0.36387" rpy="-0.61243 -0.05741 0.01816"/><parent link="flower_link"/><child link="flower_11_frame"/></joint>
+  <link name="flower_12_frame"/>
+  <joint name="flower_12_frame_joint" type="fixed"><origin xyz="-0.08344 0.14564 0.36115" rpy="-0.63801 -0.65605 0.22387"/><parent link="flower_link"/><child link="flower_12_frame"/></joint>
+  <link name="flower_13_frame"/>
+  <joint name="flower_13_frame_joint" type="fixed"><origin xyz="0.01909 0.1127 0.3463" rpy="-0.03026 0.47037 -0.00725"/><parent link="flower_link"/><child link="flower_13_frame"/></joint>
+  <link name="flower_14_frame"/>
+  <joint name="flower_14_frame_joint" type="fixed"><origin xyz="0.01265 0.12958 0.34696" rpy="-0.58546 0.20886 -0.06316"/><parent link="flower_link"/><child link="flower_14_frame"/></joint>
+  <link name="flower_15_frame"/>
+  <joint name="flower_15_frame_joint" type="fixed"><origin xyz="-0.08725 0.07072 0.27775" rpy="-0.24923 -0.29763 0.03756"/><parent link="flower_link"/><child link="flower_15_frame"/></joint>
+  <link name="flower_16_frame"/>
+  <joint name="flower_16_frame_joint" type="fixed"><origin xyz="-0.08535 0.08382 0.2692" rpy="-0.75062 -0.2521 0.09977"/><parent link="flower_link"/><child link="flower_16_frame"/></joint>
+</robot>
