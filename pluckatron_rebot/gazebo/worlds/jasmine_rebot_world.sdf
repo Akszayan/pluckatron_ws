@@ -1,0 +1,192 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="jasmine_rebot_world">
+    <physics name="2ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <ode>
+        <solver>
+          <iters>100</iters>
+        </solver>
+      </ode>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench" />
+
+    <!-- Gentle Greenhouse Breeze (Wind Effects) -->
+    <wind>
+      <linear_velocity>0.40 0.12 0.0</linear_velocity>
+    </wind>
+    <plugin filename="gz-sim-wind-effects-system" name="gz::sim::systems::WindEffects">
+      <force_approximation_scaling_factor>0.50</force_approximation_scaling_factor>
+      <horizontal>
+        <magnitude>
+          <time_for_rise>1.2</time_for_rise>
+          <sin><amplitude_percent>0.38</amplitude_percent><period>3.0</period></sin>
+          <noise type="gaussian"><mean>0.0</mean><stddev>0.15</stddev></noise>
+        </magnitude>
+        <direction>
+          <time_for_rise>2.0</time_for_rise>
+          <sin><amplitude>0.28</amplitude><period>4.5</period></sin>
+          <noise type="gaussian"><mean>0.0</mean><stddev>0.05</stddev></noise>
+        </direction>
+      </horizontal>
+      <vertical>
+        <noise type="gaussian"><mean>0.0</mean><stddev>0.05</stddev></noise>
+      </vertical>
+    </plugin>
+
+    <!-- Studio Lighting & Shadows -->
+    <scene>
+      <ambient>0.54 0.54 0.52 1.0</ambient>
+      <background>0.86 0.89 0.92 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="key_sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>1.2 -1.2 2.8 0 0 0</pose>
+      <diffuse>1.0 0.98 0.92 1.0</diffuse>
+      <specular>0.35 0.35 0.35 1.0</specular>
+      <direction>-0.42 0.38 -0.82</direction>
+    </light>
+
+    <light type="directional" name="overhead_fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>-0.5 0.8 2.4 0 0 0</pose>
+      <diffuse>0.48 0.50 0.52 1.0</diffuse>
+      <specular>0.10 0.10 0.10 1.0</specular>
+      <direction>0.25 -0.35 -0.90</direction>
+    </light>
+
+    <light type="point" name="table_rim_light">
+      <cast_shadows>false</cast_shadows>
+      <pose>-0.55 -0.55 1.45 0 0 0</pose>
+      <diffuse>0.55 0.52 0.48 1.0</diffuse>
+      <specular>0.15 0.15 0.15 1.0</specular>
+      <attenuation>
+        <range>4.0</range>
+        <constant>0.4</constant>
+        <linear>0.2</linear>
+        <quadratic>0.05</quadratic>
+      </attenuation>
+    </light>
+
+    <!-- Ground Plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>25 25</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>25 25</size></plane></geometry>
+          <material>
+            <ambient>0.72 0.71 0.68 1</ambient>
+            <diffuse>0.78 0.76 0.72 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Manipulation Work Table (1.10m x 1.25m, Top Surface at z = 0.75 m) -->
+    <model name="work_table">
+      <static>true</static>
+      <pose>0.0 0.0 0.375 0 0 0</pose>
+      <link name="table_link">
+        <collision name="table_collision">
+          <geometry><box><size>1.10 1.25 0.75</size></box></geometry>
+        </collision>
+        <visual name="table_visual">
+          <geometry><box><size>1.10 1.25 0.75</size></box></geometry>
+          <material>
+            <ambient>0.42 0.32 0.22 1</ambient>
+            <diffuse>0.54 0.41 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ================================================================== -->
+    <!-- Global Overhead Intel RealSense D435i                              -->
+    <!-- Elevated 3/4 overhead view at (-0.34, -0.86, 1.88)                 -->
+    <!-- overlooking both ReBot B601-RS and the raised Jasmine plant        -->
+    <!-- ================================================================== -->
+    <model name="global_camera_rig">
+      <static>true</static>
+      <pose>0.0 0.0 0.0 0 0 0</pose>
+      <link name="global_camera_link">
+        <pose>-0.34 -0.86 1.88 0 0.72 1.19</pose>
+        <visual name="d435i_mesh">
+          <pose>0 0 0 1.5708 0 1.5708</pose>
+          <geometry>
+            <mesh><uri>package://pluckatron_rebot_sim/meshes/realsense/d435i.glb</uri></mesh>
+          </geometry>
+        </visual>
+        <sensor name="global_camera_rgbd" type="rgbd_camera">
+          <pose>0 0 0 0 0 0</pose>
+          <always_on>1</always_on>
+          <update_rate>10</update_rate>
+          <visualize>1</visualize>
+          <topic>/global_camera</topic>
+          <camera name="global_camera_rgbd">
+            <optical_frame_id>global_camera_link</optical_frame_id>
+            <horizontal_fov>1.218</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip><near>0.1</near><far>12.0</far></clip>
+            <depth_camera>
+              <clip><near>0.1</near><far>3.0</far></clip>
+            </depth_camera>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.0015</stddev>
+            </noise>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- Raised Planter Pedestal (+0.16 m) aligning canopy with B601-RS workspace -->
+    <model name="planter_stand">
+      <static>true</static>
+      <pose>0.0 0.16 0.83 0 0 0</pose>
+      <link name="stand_link">
+        <collision name="stand_collision">
+          <geometry><cylinder><radius>0.105</radius><length>0.16</length></cylinder></geometry>
+        </collision>
+        <visual name="stand_visual">
+          <geometry><cylinder><radius>0.105</radius><length>0.16</length></cylinder></geometry>
+          <material>
+            <ambient>0.36 0.25 0.17 1</ambient>
+            <diffuse>0.46 0.32 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ================================================================== -->
+    <!-- Compliant Wind-Swaying + Force-Detachable Jasmine Plant            -->
+    <!-- Elevated on planter_stand at (0.0, +0.16, 0.911) so upper buds     -->
+    <!-- sit at Z = 1.16..1.28 m inside B601-RS horizontal reach sweet spot -->
+    <!-- ================================================================== -->
+    <include>
+      <uri>model://jasmine_plant</uri>
+      <name>jasmine_plant</name>
+      <pose>0.0 0.16 0.911 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

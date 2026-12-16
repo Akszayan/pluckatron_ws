@@ -1,0 +1,176 @@
+# =============================================================================
+# Pluckatron Robotics - Procedural Jasmine Agricultural Farm Configuration
+# =============================================================================
+# Edit parameters here before launching Gazebo (`farm.launch.py` or
+# `generate_jasmine_farm.py`). Changing rows, columns, spacing, plant traits,
+# terrain, or vegetation automatically regenerates the full farm environment
+# without touching any SDF, URDF, or CAD files.
+
+seed: 42
+
+# -----------------------------------------------------------------------------
+# A. Farm Layout & Plantation Geometry
+# -----------------------------------------------------------------------------
+farm:
+  rows: 5                       # Number of crop rows (along Y by default)
+  columns: 5                    # Number of plants per row (along X by default)
+  row_spacing_m: 1.25           # Center-to-center distance between rows (m)
+  plant_spacing_m: 1.72         # Center-to-center column spacing (m) -> ~0.87 m nominal clear gap (~0.095 m/side clearance for JSFarm Rover)
+
+  # Optional minimum total cultivated farm extents (null = auto-calculate from
+  # rows/columns/spacing + headlands). If larger than auto, extra headland is added.
+  farm_length_m: null
+  farm_width_m: null
+
+  row_orientation_deg: 0.0      # Rotation of entire plantation grid around Z (deg)
+  pathway_width_m: 0.55         # Natural footpath width centered between rows (m)
+  headland_length_m: 1.80       # Clear turning/approach margin along row ends (m)
+  headland_width_m: 1.60        # Clear margin outside first/last rows (m)
+  boundary_margin_m: 1.80       # Perimeter land & bund border beyond headlands (m)
+
+  # Subtle natural variation in plant placement (set 0.0 for exact grid)
+  placement_offset_x_m: 0.0     # Global X shift of plantation center (m)
+  placement_offset_y_m: 0.0     # Global Y shift of plantation center (m)
+  placement_jitter_m: 0.035     # Random +/- XY organic plant offset (m)
+  yaw_jitter_rad: 3.14159       # Random +/- yaw orientation around Z (rad)
+
+# -----------------------------------------------------------------------------
+# B. Individual Jasmine Plant Defaults & Controlled Natural Variations
+# -----------------------------------------------------------------------------
+plant_defaults:
+  height_m: 0.85                # Target plant height above soil collar (m)
+  height_variation_frac: 0.09   # +/- random height variation fraction
+  canopy_width_m: 0.85          # Target canopy spread X (m)
+  canopy_depth_m: 0.85          # Target canopy spread Y (m)
+  canopy_variation_frac: 0.11   # +/- random canopy spread variation fraction
+
+  branch_count: 13              # Primary woody-based canes per bush
+  branch_count_variation: 2     # +/- integer branch count variation
+  branch_length_scale: 1.0      # Multiplier on branch reach/arc length
+
+  leaf_density: 1.0             # Leaf pair & lateral shoot multiplier (0.5 .. 1.6)
+  bud_density: 1.0              # Buds-per-cyme multiplier (0.5 .. 1.8)
+  flower_density: 1.0           # Blooming flower ratio multiplier (0.3 .. 2.0)
+
+  # Development stage: "bud_heavy" | "harvest_ready" | "mixed" | "full_bloom"
+  flower_stage: "harvest_ready"
+
+  # Number of distinct reusable 3D morphological bush archetypes generated
+  # (shared across plants to keep disk footprint & startup fast).
+  variant_pool_size: 4
+
+# -----------------------------------------------------------------------------
+# C. Plant Physics, Compliance, Collision & Detachment
+# -----------------------------------------------------------------------------
+plant_physics:
+  branch_mass_kg: 0.068         # Mass per primary compliant branch (kg)
+  branch_stiffness_nm_rad: 0.95 # 2-DoF spring stiffness at branch root (N*m/rad)
+  branch_damping_nms_rad: 0.22  # 2-DoF rotational damping (N*m*s/rad)
+  branch_joint_limit_rad: 0.38  # Compliant bend angle limit (+/- rad)
+
+  enable_branch_collision: true # Simplified cylinder collision along each branch
+  branch_collision_radius_m: 0.075
+  enable_wind: true
+
+  # Physics fidelity mode:
+  #   "auto"              - Enables BreakableJointSystem detachable buds/flowers
+  #                         up to `auto_breakable_max_plants`; remaining plants use
+  #                         compliant wind-swaying + colliding branches.
+  #   "all_breakable"     - All plants get individual detachable bud/flower links.
+  #   "compliant_branches"- All plants use compliant swaying + colliding branches
+  #                         (no per-bud BreakableJointSystem plugins).
+  physics_mode: "auto"
+  auto_breakable_max_plants: 5
+  interactive_zone_count: 5     # Number of central interactive plants when > max
+  max_detachable_per_plant: 10  # Harvestable buds/flowers per breakable plant
+
+  detachment:
+    bud_break_force_n: 1.50
+    bud_break_torque_nm: 0.030
+    bud_plastic_yield_n: 0.35
+    bud_fracture_impulse_ns: 0.035
+    flower_break_force_n: 0.70
+    flower_break_torque_nm: 0.020
+    flower_plastic_yield_n: 0.20
+    flower_fracture_impulse_ns: 0.020
+    min_hold_ms: 15.0
+    startup_grace_s: 1.5
+    require_pinch: false        # Set true when paired with jaw contact sensors
+    bud_mass_kg: 0.0025
+    flower_mass_kg: 0.0035
+
+# Optional per-plant overrides by plant_id ("jasmine_r02_c02") or row/col indices:
+# plant_overrides:
+#   - row: 2
+#     col: 2
+#     height_m: 0.92
+#     canopy_width_m: 0.90
+#     flower_stage: "mixed"
+#     physics_mode: "all_breakable"
+plant_overrides: []
+
+# -----------------------------------------------------------------------------
+# D. Soil, Terrain & Agricultural Surroundings
+# -----------------------------------------------------------------------------
+terrain:
+  grid_resolution_m: 0.28       # Terrain mesh vertex spacing (m)
+  height_variation_m: 0.045     # Gentle rolling field elevation amplitude (m)
+  soil_roughness_m: 0.014       # Local soil clod & micro-relief amplitude (m)
+  row_ridge_height_m: 0.036     # Raised planting bed ridge along crop rows (m)
+  pathway_depression_m: 0.014   # Compacted furrow/footpath dip between rows (m)
+  soil_base_clear_radius_m: 0.38 # Exposed soil radius kept clear around plant base (m)
+  soil_friction_mu: 0.92
+  soil_friction_mu2: 0.92
+  soil_contact_kp: 1.0e7
+  soil_contact_kd: 1.0e3
+  soil_color_rgb: [0.43, 0.28, 0.19]     # Reddish-brown agricultural soil
+  pathway_color_rgb: [0.49, 0.37, 0.27]  # Slightly compacted lighter brown soil
+  bund_height_m: 0.14           # Subtle earthen perimeter bund height (m)
+
+# -----------------------------------------------------------------------------
+# E. Sparse Grass, Weeds & Peripheral Boundary Vegetation
+# -----------------------------------------------------------------------------
+vegetation:
+  grass_density_per_m2: 0.38    # Very sparse natural field grass tufts
+  weed_density_per_m2: 0.15     # Very sparse small broadleaf field weeds
+  grass_height_m: [0.04, 0.11]  # [min, max] grass height (m)
+  weed_height_m: [0.05, 0.13]   # [min, max] weed height (m)
+  pathway_bias: 0.72            # Bias sparse tufts toward pathway borders/headlands
+
+  boundary_vegetation:
+    enabled: true
+    tree_spacing_m: 3.4         # Coconut palms & trees outside farm perimeter (m)
+    palm_height_m: [5.2, 6.8]   # [min, max] peripheral coconut palm height (m)
+    shrub_density: 0.65         # Occasional low shrubs along outer farm boundary
+
+# -----------------------------------------------------------------------------
+# F. Gazebo Physics, Wind, Lighting & Validation Cameras
+# -----------------------------------------------------------------------------
+environment:
+  world_name: "jasmine_farm_world"
+  physics_step_size: 0.002
+  real_time_factor: 1.0
+  solver_iters: 60
+
+  wind:
+    enabled: true
+    linear_velocity: [1.35, 0.45, 0.0]
+    force_scaling: 0.55
+
+  lighting:
+    sun_direction: [-0.42, 0.34, -0.84]
+    sun_diffuse_rgba: [1.0, 0.97, 0.90, 1.0]
+    ambient_rgba: [0.52, 0.52, 0.49, 1.0]
+    sky_rgba: [0.76, 0.84, 0.92, 1.0]
+    shadows: true
+
+  cameras:
+    overview_enabled: true
+    overview_topic: "/jasmine_farm/overview_camera"
+    row_cam_enabled: true
+    row_cam_topic: "/jasmine_farm/row_camera"
+    closeup_cam_enabled: true
+    closeup_cam_topic: "/jasmine_farm/closeup_camera"
+    update_rate: 2
+    width: 800
+    height: 450

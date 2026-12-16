@@ -1,0 +1,127 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="jasmine_wind_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench" />
+
+    <!-- Global Wind Velocity + Gusts -->
+    <wind>
+      <linear_velocity>2.8 0.9 0.0</linear_velocity>
+    </wind>
+    <plugin filename="gz-sim-wind-effects-system" name="gz::sim::systems::WindEffects">
+      <force_approximation_scaling_factor>0.8</force_approximation_scaling_factor>
+      <horizontal>
+        <magnitude>
+          <time_for_rise>1.0</time_for_rise>
+          <sin>
+            <amplitude_percent>0.45</amplitude_percent>
+            <period>2.5</period>
+          </sin>
+          <noise type="gaussian">
+            <mean>0.0</mean>
+            <stddev>0.35</stddev>
+          </noise>
+        </magnitude>
+        <direction>
+          <time_for_rise>2.0</time_for_rise>
+          <sin>
+            <amplitude>0.35</amplitude>
+            <period>4.0</period>
+          </sin>
+          <noise type="gaussian">
+            <mean>0.0</mean>
+            <stddev>0.08</stddev>
+          </noise>
+        </direction>
+      </horizontal>
+      <vertical>
+        <noise type="gaussian">
+          <mean>0.0</mean>
+          <stddev>0.12</stddev>
+        </noise>
+      </vertical>
+    </plugin>
+
+    <scene>
+      <ambient>0.55 0.55 0.52 1.0</ambient>
+      <background>0.88 0.90 0.92 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>1.5 -1.2 3.0 0 0 0</pose>
+      <diffuse>1.0 0.98 0.92 1</diffuse>
+      <specular>0.35 0.35 0.35 1</specular>
+      <direction>-0.45 0.35 -0.82</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.75 0.72 0.68 1</ambient>
+            <diffuse>0.80 0.77 0.72 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table">
+      <static>true</static>
+      <pose>0 0 0.375 0 0 0</pose>
+      <link name="table_link">
+        <collision name="col"><geometry><box><size>0.9 0.9 0.75</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+          <material><ambient>0.45 0.34 0.24 1</ambient><diffuse>0.55 0.42 0.30 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://jasmine_plant</uri>
+      <name>jasmine_plant</name>
+      <pose>0 0 0.751 0 0 0</pose>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/jasmine_plant/joint_states</topic>
+      </plugin>
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>true</publish_link_pose>
+        <update_frequency>20</update_frequency>
+      </plugin>
+    </include>
+
+    <model name="preview_camera_34">
+      <static>true</static>
+      <pose>0.46 -0.40 1.24 0 0.44 2.42</pose>
+      <link name="cam_link">
+        <sensor name="preview_cam" type="camera">
+          <always_on>1</always_on>
+          <update_rate>10</update_rate>
+          <topic>/jasmine_preview/image</topic>
+          <camera>
+            <horizontal_fov>0.85</horizontal_fov>
+            <image><width>800</width><height>800</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>10.0</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

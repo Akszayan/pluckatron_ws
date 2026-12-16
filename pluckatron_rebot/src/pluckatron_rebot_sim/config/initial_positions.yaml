@@ -1,0 +1,10 @@
+initial_positions:
+  joint1: 0.0
+  # Ready tabletop hover pose: clear of canopy (-0.047 m Y, 1.181 m Z), wrist D405 aimed at jasmine canopy
+  joint2: 0.50
+  joint3: 1.00
+  joint4: -0.50
+  joint5: 0.0
+  joint6: 0.0
+  gripper_joint1: 0.025
+  gripper_joint2: 0.025

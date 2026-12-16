@@ -1,0 +1,417 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="jsfarm_rover">
+  <xacro:arg name="namespace" default=""/>
+  <xacro:arg name="is_sim" default="true"/>
+  <xacro:arg name="gazebo_controllers" default="$(find pluckatron_rover)/config/diff_4wd.yaml"/>
+  <xacro:arg name="with_front_camera" default="true"/>
+
+  <!-- Materials matching Pluckatron JSFarm Rover -->
+  <material name="jsfarm_dark_grey"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  <material name="jsfarm_medium_grey"><color rgba="0.6 0.6 0.6 1.0"/></material>
+  <material name="jsfarm_yellow"><color rgba="0.8 0.8 0.0 1.0"/></material>
+  <material name="jsfarm_black"><color rgba="0.15 0.15 0.15 1.0"/></material>
+
+  <!-- JSFarm Rover Chassis Dimensions & Outdoor Wheel Geometry -->
+  <xacro:property name="chassis_mass" value="70.0"/>
+  <xacro:property name="chassis_x_size" value="0.860"/>
+  <xacro:property name="chassis_y_size" value="0.378"/>
+  <xacro:property name="chassis_z_size" value="0.229559"/>
+
+  <xacro:property name="wheel_base" value="0.512"/>
+  <xacro:property name="wheel_track" value="0.562"/>
+  <xacro:property name="wheel_radius" value="0.1651"/>
+  <xacro:property name="wheel_width" value="0.1143"/>
+  <xacro:property name="wheel_mass" value="2.5"/>
+
+  <xacro:property name="chassis_suspension_mount_x" value="0.0"/>
+  <xacro:property name="chassis_suspension_mount_y" value="0.192"/>
+  <xacro:property name="chassis_suspension_mount_z" value="0.03763"/>
+
+  <xacro:property name="bumper_x" value="0.368500"/>
+  <xacro:property name="bumper_y" value="0.0"/>
+  <xacro:property name="bumper_z" value="0.018050"/>
+
+  <!-- Base Link & Chassis -->
+  <link name="base_link"/>
+
+  <link name="chassis_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://pluckatron_rover/meshes/chassis.dae"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://pluckatron_rover/meshes/livery.dae"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://pluckatron_rover/meshes/status_lights.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://pluckatron_rover/meshes/chassis_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="${chassis_mass}"/>
+      <origin xyz="0 0 ${chassis_z_size/2}" rpy="0 0 0"/>
+      <inertia
+        ixx="${chassis_mass/12.0 * (chassis_y_size*chassis_y_size + chassis_z_size*chassis_z_size)}" ixy="0" ixz="0"
+        iyy="${chassis_mass/12.0 * (chassis_x_size*chassis_x_size + chassis_z_size*chassis_z_size)}" iyz="0"
+        izz="${chassis_mass/12.0 * (chassis_x_size*chassis_x_size + chassis_y_size*chassis_y_size)}"/>
+    </inertial>
+  </link>
+
+  <joint name="chassis_joint" type="fixed">
+    <child link="chassis_link"/>
+    <parent link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 ${-wheel_radius + 0.02913}" rpy="0 0 0"/>
+    <parent link="chassis_link"/>
+    <child link="base_footprint"/>
+  </joint>
+
+  <!-- Suspension Mounts -->
+  <link name="chassis_left_suspension_mount"/>
+  <link name="chassis_right_suspension_mount"/>
+  <joint name="chassis_left_suspension_mount_joint" type="fixed">
+    <child link="chassis_left_suspension_mount"/>
+    <parent link="chassis_link"/>
+    <origin xyz="${chassis_suspension_mount_x} ${chassis_suspension_mount_y} ${chassis_suspension_mount_z}" rpy="0 0 0"/>
+  </joint>
+  <joint name="chassis_right_suspension_mount_joint" type="fixed">
+    <child link="chassis_right_suspension_mount"/>
+    <parent link="chassis_link"/>
+    <origin xyz="${chassis_suspension_mount_x} ${-chassis_suspension_mount_y} ${chassis_suspension_mount_z}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Front & Rear Bumpers -->
+  <link name="front_bumper_mount"/>
+  <link name="rear_bumper_mount"/>
+  <joint name="front_bumper_mount_joint" type="fixed">
+    <child link="front_bumper_mount"/>
+    <parent link="chassis_link"/>
+    <origin xyz="${bumper_x} ${bumper_y} ${bumper_z}" rpy="0 0 0"/>
+  </joint>
+  <joint name="rear_bumper_mount_joint" type="fixed">
+    <child link="rear_bumper_mount"/>
+    <parent link="chassis_link"/>
+    <origin xyz="${-bumper_x} ${bumper_y} ${bumper_z}" rpy="0 0 ${math.pi}"/>
+  </joint>
+
+  <xacro:macro name="jsfarm_bumper" params="name parent_link">
+    <link name="${name}_link">
+      <visual>
+        <origin xyz="-0.368500 0 -0.018050"/>
+        <geometry>
+          <mesh filename="package://pluckatron_rover/meshes/attachments/bumper.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.368500 0 -0.018050"/>
+        <geometry>
+          <mesh filename="package://pluckatron_rover/meshes/attachments/bumper_collision.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="${parent_link}"/>
+      <child link="${name}_link"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:jsfarm_bumper name="front_bumper_0" parent_link="front_bumper_mount"/>
+  <xacro:jsfarm_bumper name="rear_bumper_0" parent_link="rear_bumper_mount"/>
+
+  <!-- Top Plate & Manipulator / Payload Mounting Frames -->
+  <link name="default_mount"/>
+  <joint name="default_mount_joint" type="fixed">
+    <child link="default_mount"/>
+    <parent link="chassis_link"/>
+    <origin xyz="0 0 ${chassis_z_size}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="top_plate_link">
+    <visual>
+      <origin xyz="0 0 ${-chassis_z_size}"/>
+      <geometry>
+        <mesh filename="package://pluckatron_rover/meshes/attachments/top_plate.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.00635"/>
+      <geometry>
+        <box size="0.74 0.42 0.0127"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="top_plate_joint" type="fixed">
+    <parent link="default_mount"/>
+    <child link="top_plate_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="top_plate_default_mount"/>
+  <joint name="top_plate_default_joint" type="fixed">
+    <parent link="top_plate_link"/>
+    <child link="top_plate_default_mount"/>
+    <origin xyz="0 0 0.0127" rpy="0 0 0"/>
+  </joint>
+
+  <link name="top_plate_front_mount"/>
+  <joint name="top_plate_front_joint" type="fixed">
+    <parent link="top_plate_default_mount"/>
+    <child link="top_plate_front_mount"/>
+    <origin xyz="0.37 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="top_plate_rear_mount"/>
+  <joint name="top_plate_rear_joint" type="fixed">
+    <parent link="top_plate_default_mount"/>
+    <child link="top_plate_rear_mount"/>
+    <origin xyz="-0.37 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Suspension Beam, Motors & Outdoor Wheels Macro -->
+  <xacro:macro name="jsfarm_side" params="side">
+    <xacro:property name="rot_yaw" value="${math.pi if side == 'right' else 0.0}"/>
+    <xacro:property name="spacer_off" value="${-0.0159 if side == 'right' else 0.0159}"/>
+    <xacro:property name="mount_off" value="${-0.0095 if side == 'right' else 0.0095}"/>
+    <xacro:property name="motor_off" value="${-0.0655 if side == 'right' else 0.0655}"/>
+
+    <link name="${side}_suspension_beam_spacer_link">
+      <visual>
+        <material name="jsfarm_dark_grey"/>
+        <geometry>
+          <mesh filename="package://pluckatron_rover/meshes/drivetrain/suspension_spacer.stl"/>
+        </geometry>
+        <origin rpy="0 0 ${rot_yaw}"/>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://pluckatron_rover/meshes/drivetrain/suspension_spacer.stl"/>
+        </geometry>
+        <origin rpy="0 0 ${rot_yaw}"/>
+      </collision>
+    </link>
+    <joint name="${side}_suspension_beam_spacer_joint" type="fixed">
+      <parent link="chassis_${side}_suspension_mount"/>
+      <child link="${side}_suspension_beam_spacer_link"/>
+    </joint>
+
+    <link name="${side}_suspension_beam_link">
+      <visual>
+        <material name="jsfarm_dark_grey"/>
+        <geometry>
+          <mesh filename="package://pluckatron_rover/meshes/drivetrain/suspension_beam.stl"/>
+        </geometry>
+        <origin rpy="0 0 ${rot_yaw}"/>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://pluckatron_rover/meshes/drivetrain/suspension_beam.stl"/>
+        </geometry>
+        <origin rpy="0 0 ${rot_yaw}"/>
+      </collision>
+    </link>
+    <joint name="${side}_suspension_beam_joint" type="fixed">
+      <parent link="${side}_suspension_beam_spacer_link"/>
+      <child link="${side}_suspension_beam_link"/>
+      <origin xyz="0 ${spacer_off} 0"/>
+    </joint>
+
+    <xacro:macro name="jsfarm_wheel_unit" params="prefix x_off">
+      <link name="${side}_suspension_beam_${prefix}_mount"/>
+      <joint name="${side}_suspension_beam_${prefix}_mount_joint" type="fixed">
+        <parent link="${side}_suspension_beam_link"/>
+        <child link="${side}_suspension_beam_${prefix}_mount"/>
+        <origin xyz="${x_off} ${mount_off} -0.0085" rpy="0 0 0"/>
+      </joint>
+
+      <link name="${prefix}_${side}_motor_link">
+        <visual>
+          <material name="jsfarm_dark_grey"/>
+          <geometry>
+            <mesh filename="package://pluckatron_rover/meshes/drivetrain/motor.stl"/>
+          </geometry>
+          <origin rpy="0 0 ${rot_yaw}"/>
+        </visual>
+        <collision>
+          <geometry>
+            <mesh filename="package://pluckatron_rover/meshes/drivetrain/motor.stl"/>
+          </geometry>
+          <origin rpy="0 0 ${rot_yaw}"/>
+        </collision>
+      </link>
+      <joint name="${prefix}_${side}_motor_joint" type="fixed">
+        <parent link="${side}_suspension_beam_${prefix}_mount"/>
+        <child link="${prefix}_${side}_motor_link"/>
+        <origin rpy="0 0 0"/>
+      </joint>
+
+      <link name="${prefix}_${side}_motor_mount"/>
+      <joint name="${prefix}_${side}_motor_mount_joint" type="fixed">
+        <parent link="${prefix}_${side}_motor_link"/>
+        <child link="${prefix}_${side}_motor_mount"/>
+        <origin xyz="0 ${motor_off} 0"/>
+      </joint>
+
+      <link name="${prefix}_${side}_wheel_link">
+        <inertial>
+          <mass value="${wheel_mass}"/>
+          <origin xyz="0 0 0"/>
+          <inertia
+            ixx="${wheel_mass/12.0 * (3*wheel_radius*wheel_radius + wheel_width*wheel_width)}" ixy="0" ixz="0"
+            iyy="${wheel_mass/2.0 * wheel_radius*wheel_radius}" iyz="0"
+            izz="${wheel_mass/12.0 * (3*wheel_radius*wheel_radius + wheel_width*wheel_width)}"/>
+        </inertial>
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 ${rot_yaw}"/>
+          <material name="jsfarm_dark_grey"/>
+          <geometry>
+            <mesh filename="package://pluckatron_rover/meshes/drivetrain/wheels/outdoor_${side}.stl"/>
+          </geometry>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="${math.pi/2} 0 0"/>
+          <geometry>
+            <cylinder length="${wheel_width}" radius="${wheel_radius}"/>
+          </geometry>
+        </collision>
+      </link>
+
+      <joint name="${prefix}_${side}_wheel_joint" type="continuous">
+        <parent link="${prefix}_${side}_motor_mount"/>
+        <child link="${prefix}_${side}_wheel_link"/>
+        <axis xyz="0 1 0"/>
+      </joint>
+
+      <gazebo reference="${prefix}_${side}_wheel_link">
+        <mu1>0.95</mu1>
+        <mu2>0.95</mu2>
+      </gazebo>
+
+      <gazebo>
+        <plugin filename="libgz-sim-wheel-slip-system.so" name="gz::sim::systems::WheelSlip">
+          <wheel link_name="${prefix}_${side}_wheel_link">
+            <slip_compliance_lateral>0.08</slip_compliance_lateral>
+            <slip_compliance_longitudinal>0.08</slip_compliance_longitudinal>
+            <wheel_normal_force>196</wheel_normal_force>
+            <wheel_radius>${wheel_radius}</wheel_radius>
+          </wheel>
+        </plugin>
+      </gazebo>
+    </xacro:macro>
+
+    <xacro:jsfarm_wheel_unit prefix="front" x_off="0.256"/>
+    <xacro:jsfarm_wheel_unit prefix="rear" x_off="-0.256"/>
+  </xacro:macro>
+
+  <xacro:jsfarm_side side="left"/>
+  <xacro:jsfarm_side side="right"/>
+
+  <!-- Optional Front RealSense D435i Navigation & Inspection Camera -->
+  <xacro:if value="$(arg with_front_camera)">
+    <link name="rover_camera_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.072"/>
+        <inertia ixx="1e-4" ixy="0" ixz="0" iyy="1e-4" iyz="0" izz="1e-4"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="model://cameras/realsense_d435i/meshes/d435i.glb"/>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rover_camera_joint" type="fixed">
+      <parent link="top_plate_front_mount"/>
+      <child link="rover_camera_link"/>
+      <origin xyz="0.02 0.0 0.04" rpy="0.0 0.18 0.0"/>
+    </joint>
+    <gazebo reference="rover_camera_link">
+      <sensor name="rover_front_rgbd" type="rgbd_camera">
+        <pose>0 0 0 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <visualize>0</visualize>
+        <topic>/rover_camera</topic>
+        <camera name="rover_front_rgbd">
+          <optical_frame_id>rover_camera_link</optical_frame_id>
+          <horizontal_fov>1.218</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip><near>0.1</near><far>20.0</far></clip>
+          <depth_camera>
+            <clip><near>0.1</near><far>6.0</far></clip>
+          </depth_camera>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+
+  <!-- ros2_control 4WD Skid-Steer Hardware Interface -->
+  <ros2_control name="jsfarm_rover_hardware" type="system">
+    <hardware>
+      <xacro:if value="$(arg is_sim)">
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </xacro:if>
+    </hardware>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- Gazebo Sim ros2_control & PosePublisher -->
+  <xacro:if value="$(arg is_sim)">
+    <gazebo>
+      <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg gazebo_controllers)</parameters>
+        <ros>
+          <remapping>~/odom:=platform/odom</remapping>
+          <remapping>~/cmd_vel:=platform/cmd_vel</remapping>
+          <remapping>~/reference:=platform/cmd_vel</remapping>
+          <remapping>~/odometry:=platform/odom</remapping>
+          <namespace>$(arg namespace)</namespace>
+        </ros>
+      </plugin>
+    </gazebo>
+    <gazebo>
+      <plugin filename="libgz-sim-pose-publisher-system.so" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>true</publish_link_pose>
+        <publish_nested_model_pose>true</publish_nested_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <update_frequency>50</update_frequency>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>

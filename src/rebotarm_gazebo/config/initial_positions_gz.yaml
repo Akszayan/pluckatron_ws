@@ -1,0 +1,11 @@
+initial_positions:
+  joint1: 0.0
+  # Keep joint2 and joint3 slightly inside [0.0, 3.14] so gravity settle does not
+  # dip below 0.0 and trigger MoveIt2 CheckStartStateBounds on startup.
+  joint2: 0.02
+  joint3: 0.02
+  joint4: 0.0
+  joint5: 0.0
+  joint6: 0.0
+  gripper_joint1: 0.002
+  gripper_joint2: 0.002

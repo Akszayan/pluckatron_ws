@@ -1,0 +1,1314 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="jasmine_farm_world">
+    <physics name="farm_physics" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <ode><solver>
+        <iters>60</iters>
+      </solver></ode>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench" />
+
+    <!-- Natural Outdoor Field Breeze -->
+    <wind>
+      <linear_velocity>1.35 0.45 0.0</linear_velocity>
+    </wind>
+    <plugin filename="gz-sim-wind-effects-system" name="gz::sim::systems::WindEffects">
+      <force_approximation_scaling_factor>0.55</force_approximation_scaling_factor>
+      <horizontal>
+        <magnitude><time_for_rise>1.5</time_for_rise><sin><amplitude_percent>0.38</amplitude_percent><period>3.2</period></sin></magnitude>
+        <direction><time_for_rise>2.2</time_for_rise><sin><amplitude>0.28</amplitude><period>5.0</period></sin></direction>
+      </horizontal>
+      <vertical><noise type="gaussian"><mean>0.0</mean><stddev>0.05</stddev></noise></vertical>
+    </plugin>
+
+    <!-- Outdoor Agricultural Daylight & Sky -->
+    <scene>
+      <ambient>0.52 0.52 0.49 1.0</ambient>
+      <background>0.76 0.84 0.92 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+    <light type="directional" name="morning_sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 25 0 0 0</pose>
+      <diffuse>1.0 0.97 0.9 1.0</diffuse>
+      <specular>0.22 0.22 0.20 1.0</specular>
+      <direction>-0.42 0.34 -0.84</direction>
+    </light>
+    <light type="directional" name="sky_fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 18 0 0 0</pose>
+      <diffuse>0.38 0.42 0.46 1.0</diffuse>
+      <specular>0.05 0.05 0.05 1.0</specular>
+      <direction>0.35 -0.30 -0.88</direction>
+    </light>
+
+    <!-- Procedural Agricultural Terrain -->
+    <include>
+      <uri>model://farm_terrain</uri>
+      <name>farm_terrain</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Jasmine Plantation (5 rows x 5 cols = 25 plants) -->
+    <include>
+      <uri>model://variant_04_cmp</uri>
+      <name>jasmine_r00_c00</name>
+      <pose>-3.4208 -2.5043 0.0193 0 0 2.2531</pose>
+    </include>
+    <include>
+      <uri>model://variant_03_cmp</uri>
+      <name>jasmine_r00_c01</name>
+      <pose>-1.7062 -2.5284 0.006 0 0 2.9884</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r00_c02</name>
+      <pose>0.0183 -2.48 0.0504 0 0 -2.3366</pose>
+    </include>
+    <include>
+      <uri>model://variant_01_cmp</uri>
+      <name>jasmine_r00_c03</name>
+      <pose>1.7165 -2.509 0.0374 0 0 2.6814</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r00_c04</name>
+      <pose>3.4501 -2.4774 0.0471 0 0 -0.3555</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r01_c00</name>
+      <pose>-3.4591 -1.2462 0.0271 0 0 -2.7406</pose>
+    </include>
+    <include>
+      <uri>model://variant_01_cmp</uri>
+      <name>jasmine_r01_c01</name>
+      <pose>-1.6971 -1.2408 0.032 0 0 1.6216</pose>
+    </include>
+    <include>
+      <uri>model://variant_04_brk</uri>
+      <name>jasmine_r01_c02</name>
+      <pose>-0.0102 -1.2171 0.0414 0 0 2.4701</pose>
+    </include>
+    <include>
+      <uri>model://variant_01_cmp</uri>
+      <name>jasmine_r01_c03</name>
+      <pose>1.7395 -1.2714 0.0319 0 0 -0.2091</pose>
+    </include>
+    <include>
+      <uri>model://variant_03_cmp</uri>
+      <name>jasmine_r01_c04</name>
+      <pose>3.4081 -1.2742 0.0582 0 0 1.1501</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r02_c00</name>
+      <pose>-3.4229 0.0327 0.0315 0 0 -1.0944</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_brk</uri>
+      <name>jasmine_r02_c01</name>
+      <pose>-1.7291 -0.0021 0.0452 0 0 -1.9511</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_brk</uri>
+      <name>jasmine_r02_c02</name>
+      <pose>-0.0259 -0.0017 0.012 0 0 -1.7159</pose>
+    </include>
+    <include>
+      <uri>model://variant_03_brk</uri>
+      <name>jasmine_r02_c03</name>
+      <pose>1.7319 -0.0044 0.0178 0 0 2.0903</pose>
+    </include>
+    <include>
+      <uri>model://variant_04_cmp</uri>
+      <name>jasmine_r02_c04</name>
+      <pose>3.454 -0.0131 0.0377 0 0 2.0876</pose>
+    </include>
+    <include>
+      <uri>model://variant_01_cmp</uri>
+      <name>jasmine_r03_c00</name>
+      <pose>-3.4187 1.2421 0.0235 0 0 -1.33</pose>
+    </include>
+    <include>
+      <uri>model://variant_04_cmp</uri>
+      <name>jasmine_r03_c01</name>
+      <pose>-1.7072 1.2248 0.0269 0 0 -1.8855</pose>
+    </include>
+    <include>
+      <uri>model://variant_04_brk</uri>
+      <name>jasmine_r03_c02</name>
+      <pose>-0.0345 1.2701 0.0258 0 0 1.0358</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r03_c03</name>
+      <pose>1.7344 1.2697 0.0317 0 0 -0.2581</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r03_c04</name>
+      <pose>3.4448 1.2248 0.033 0 0 -2.422</pose>
+    </include>
+    <include>
+      <uri>model://variant_01_cmp</uri>
+      <name>jasmine_r04_c00</name>
+      <pose>-3.4282 2.498 0.0369 0 0 0.4099</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r04_c01</name>
+      <pose>-1.7015 2.5094 0.0304 0 0 0.3366</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r04_c02</name>
+      <pose>0.0041 2.4863 0.0204 0 0 -2.948</pose>
+    </include>
+    <include>
+      <uri>model://variant_02_cmp</uri>
+      <name>jasmine_r04_c03</name>
+      <pose>1.7156 2.48 0.0519 0 0 -0.5747</pose>
+    </include>
+    <include>
+      <uri>model://variant_03_cmp</uri>
+      <name>jasmine_r04_c04</name>
+      <pose>3.4647 2.4814 0.0337 0 0 -2.7753</pose>
+    </include>
+
+    <!-- Sparse Agricultural Grass & Weeds (63 grass, 25 weeds) -->
+    <model name="grass_0001">
+      <static>true</static>
+      <pose>2.666 -0.6084 0.0039 0 0 -1.2471</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.667 0.667 0.667</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0002">
+      <static>true</static>
+      <pose>-5.1875 5.2194 0.0699 0 0 -1.4711</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.036 1.036 1.036</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0003">
+      <static>true</static>
+      <pose>6.3714 3.1499 0.0856 0 0 -0.3182</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.902 0.902 0.902</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0004">
+      <static>true</static>
+      <pose>-3.093 -4.5608 0.0436 0 0 -1.8701</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.032 1.032 1.032</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0005">
+      <static>true</static>
+      <pose>4.8428 2.9213 0.0171 0 0 -0.4267</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.904 0.904 0.904</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0006">
+      <static>true</static>
+      <pose>-0.0816 -1.9226 -0.0011 0 0 0.5507</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.501 0.501 0.501</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0007">
+      <static>true</static>
+      <pose>-4.4733 4.8039 0.1332 0 0 -0.9621</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.807 0.807 0.807</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0008">
+      <static>true</static>
+      <pose>1.2346 -5.3923 0.0298 0 0 1.7765</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.071 1.071 1.071</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0009">
+      <static>true</static>
+      <pose>5.9457 0.8105 0.1258 0 0 -1.4641</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.731 0.731 0.731</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0010">
+      <static>true</static>
+      <pose>-6.4965 3.6871 0.0628 0 0 0.3395</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>1.027 1.027 1.027</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0011">
+      <static>true</static>
+      <pose>-5.3155 1.9463 -0.0019 0 0 1.0017</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.597 0.597 0.597</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0012">
+      <static>true</static>
+      <pose>3.0826 3.0357 -0.008 0 0 -1.6951</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.475 0.475 0.475</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0013">
+      <static>true</static>
+      <pose>-6.2819 0.6198 0.0835 0 0 2.0721</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.66 0.66 0.66</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0014">
+      <static>true</static>
+      <pose>4.1861 -2.0663 0.0123 0 0 0.0946</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>1.067 1.067 1.067</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0015">
+      <static>true</static>
+      <pose>-3.314 4.9273 0.1563 0 0 -2.8594</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.515 0.515 0.515</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0016">
+      <static>true</static>
+      <pose>-0.8814 5.5638 0.0027 0 0 2.4554</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.024 1.024 1.024</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0017">
+      <static>true</static>
+      <pose>3.6939 1.8268 -0.0155 0 0 -2.548</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.662 0.662 0.662</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0018">
+      <static>true</static>
+      <pose>-3.5176 -4.2628 -0.0001 0 0 -2.0152</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.982 0.982 0.982</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0019">
+      <static>true</static>
+      <pose>1.3496 4.2326 0.0167 0 0 -1.1918</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.538 0.538 0.538</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0020">
+      <static>true</static>
+      <pose>3.7672 5.3316 0.0684 0 0 -3.054</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.751 0.751 0.751</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0021">
+      <static>true</static>
+      <pose>-3.6713 -4.1604 -0.0033 0 0 -2.3761</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.874 0.874 0.874</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0022">
+      <static>true</static>
+      <pose>-4.077 3.4366 -0.0028 0 0 -2.3181</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.901 0.901 0.901</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0023">
+      <static>true</static>
+      <pose>-5.1094 4.8315 0.1181 0 0 -1.2507</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.678 0.678 0.678</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0024">
+      <static>true</static>
+      <pose>-0.155 1.8404 -0.0226 0 0 2.6692</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>1.069 1.069 1.069</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0025">
+      <static>true</static>
+      <pose>-6.4524 0.6237 0.0438 0 0 -2.4762</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.844 0.844 0.844</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0026">
+      <static>true</static>
+      <pose>-4.8842 -0.914 -0.0045 0 0 1.9124</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.817 0.817 0.817</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0027">
+      <static>true</static>
+      <pose>-0.443 3.2178 -0.0105 0 0 -2.4558</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.412 0.412 0.412</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0028">
+      <static>true</static>
+      <pose>4.4736 3.354 0.0008 0 0 0.6661</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.563 0.563 0.563</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0029">
+      <static>true</static>
+      <pose>-1.7086 -0.8375 -0.0078 0 0 2.309</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.856 0.856 0.856</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0030">
+      <static>true</static>
+      <pose>3.3409 3.5772 -0.0 0 0 0.5933</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.474 0.474 0.474</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0031">
+      <static>true</static>
+      <pose>-4.805 3.6687 0.0123 0 0 -2.2376</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.617 0.617 0.617</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0032">
+      <static>true</static>
+      <pose>5.7168 -3.7795 0.0626 0 0 -2.4159</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.599 0.599 0.599</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0033">
+      <static>true</static>
+      <pose>-6.5028 -5.024 0.1451 0 0 -2.8062</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.522 0.522 0.522</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0034">
+      <static>true</static>
+      <pose>1.2377 2.0421 -0.0046 0 0 0.0284</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.676 0.676 0.676</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0035">
+      <static>true</static>
+      <pose>5.0926 3.9678 -0.0063 0 0 -2.0012</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.43 0.43 0.43</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0036">
+      <static>true</static>
+      <pose>-1.1372 -5.0934 0.1432 0 0 -2.5028</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.662 0.662 0.662</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0037">
+      <static>true</static>
+      <pose>4.5284 -5.0628 0.1202 0 0 -2.5188</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>1.047 1.047 1.047</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0038">
+      <static>true</static>
+      <pose>4.6657 4.55 0.0447 0 0 1.756</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.086 1.086 1.086</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0039">
+      <static>true</static>
+      <pose>1.9349 3.1527 0.0175 0 0 0.2266</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.494 0.494 0.494</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0040">
+      <static>true</static>
+      <pose>0.1931 4.0406 0.0125 0 0 0.8769</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.724 0.724 0.724</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0041">
+      <static>true</static>
+      <pose>-3.1714 -4.0706 -0.0192 0 0 -0.5222</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.735 0.735 0.735</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0042">
+      <static>true</static>
+      <pose>-2.7584 5.0721 0.1494 0 0 -1.0784</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>1.041 1.041 1.041</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0043">
+      <static>true</static>
+      <pose>0.4812 3.9387 0.0138 0 0 1.9126</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.857 0.857 0.857</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0044">
+      <static>true</static>
+      <pose>3.1898 -3.3628 -0.0022 0 0 -2.3116</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.886 0.886 0.886</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0045">
+      <static>true</static>
+      <pose>1.5533 -4.5754 0.0553 0 0 -2.6107</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.908 0.908 0.908</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0046">
+      <static>true</static>
+      <pose>5.9201 -4.0973 0.1285 0 0 0.5886</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.071 1.071 1.071</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0047">
+      <static>true</static>
+      <pose>3.838 3.3348 -0.0079 0 0 -1.5495</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>1.062 1.062 1.062</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0048">
+      <static>true</static>
+      <pose>1.2232 -4.5759 0.0545 0 0 0.4081</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.831 0.831 0.831</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0049">
+      <static>true</static>
+      <pose>0.9836 -0.3844 -0.0168 0 0 1.6583</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.766 0.766 0.766</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0050">
+      <static>true</static>
+      <pose>5.8562 -4.297 0.1136 0 0 0.9919</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.482 0.482 0.482</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0051">
+      <static>true</static>
+      <pose>-1.1053 3.0998 -0.0176 0 0 -1.0453</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.87 0.87 0.87</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0052">
+      <static>true</static>
+      <pose>5.4098 2.9666 0.0168 0 0 -1.1659</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.589 0.589 0.589</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0053">
+      <static>true</static>
+      <pose>-4.6496 -3.98 -0.013 0 0 -0.3902</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>1.055 1.055 1.055</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0054">
+      <static>true</static>
+      <pose>5.9228 3.1674 0.1284 0 0 3.0576</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.736 0.736 0.736</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0055">
+      <static>true</static>
+      <pose>2.9572 5.0985 0.1373 0 0 2.2025</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.483 0.483 0.483</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0056">
+      <static>true</static>
+      <pose>1.8615 -4.2723 0.0266 0 0 -3.0643</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.812 0.812 0.812</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0057">
+      <static>true</static>
+      <pose>-0.6204 3.677 -0.0121 0 0 -0.2605</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.607 0.607 0.607</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0058">
+      <static>true</static>
+      <pose>-0.7834 -2.2382 0.0324 0 0 3.123</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.947 0.947 0.947</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0059">
+      <static>true</static>
+      <pose>5.1495 -2.4418 0.0308 0 0 3.136</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.474 0.474 0.474</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0060">
+      <static>true</static>
+      <pose>2.25 1.6964 0.0021 0 0 -2.9594</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.463 0.463 0.463</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0061">
+      <static>true</static>
+      <pose>-3.5196 -4.0339 -0.011 0 0 -1.8962</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri><scale>0.944 0.944 0.944</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0062">
+      <static>true</static>
+      <pose>5.5765 1.7658 0.028 0 0 -2.817</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.425 0.425 0.425</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="grass_0063">
+      <static>true</static>
+      <pose>1.4385 3.4067 0.0108 0 0 2.1954</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://grass_tuft_01/meshes/grass_tuft_01.glb</uri><scale>0.567 0.567 0.567</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0001">
+      <static>true</static>
+      <pose>-6.0128 3.4009 0.1526 0 0 1.2448</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>1.242 1.242 1.242</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0002">
+      <static>true</static>
+      <pose>4.5898 -5.1963 0.0853 0 0 -2.3567</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>0.661 0.661 0.661</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0003">
+      <static>true</static>
+      <pose>4.7684 -3.8961 0.0089 0 0 -1.4404</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>1.088 1.088 1.088</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0004">
+      <static>true</static>
+      <pose>2.8505 5.4263 0.0379 0 0 -2.7992</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.989 0.989 0.989</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0005">
+      <static>true</static>
+      <pose>1.5795 -5.1714 0.0842 0 0 -2.0538</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>1.207 1.207 1.207</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0006">
+      <static>true</static>
+      <pose>-5.5444 -3.5761 -0.0161 0 0 -0.2604</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>1.284 1.284 1.284</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0007">
+      <static>true</static>
+      <pose>-4.8191 5.0401 0.1292 0 0 1.2552</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.741 0.741 0.741</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0008">
+      <static>true</static>
+      <pose>2.0266 4.9787 0.1442 0 0 0.0525</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>0.619 0.619 0.619</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0009">
+      <static>true</static>
+      <pose>1.1992 -2.0674 -0.0046 0 0 -0.1625</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.529 0.529 0.529</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0010">
+      <static>true</static>
+      <pose>-3.7264 0.8188 -0.0116 0 0 1.2692</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.953 0.953 0.953</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0011">
+      <static>true</static>
+      <pose>2.0091 1.7225 -0.0038 0 0 0.3088</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.753 0.753 0.753</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0012">
+      <static>true</static>
+      <pose>4.0722 -2.0967 0.0174 0 0 -0.0368</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>1.17 1.17 1.17</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0013">
+      <static>true</static>
+      <pose>-5.2167 -4.8357 0.1069 0 0 -1.3785</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>1.174 1.174 1.174</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0014">
+      <static>true</static>
+      <pose>-2.2525 -3.6952 -0.0189 0 0 1.5249</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.751 0.751 0.751</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0015">
+      <static>true</static>
+      <pose>-6.5906 3.6971 0.0443 0 0 -2.1764</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>1.185 1.185 1.185</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0016">
+      <static>true</static>
+      <pose>1.3694 -4.2977 0.0239 0 0 2.8804</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.792 0.792 0.792</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0017">
+      <static>true</static>
+      <pose>6.7284 3.0748 -0.001 0 0 1.2906</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>0.749 0.749 0.749</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0018">
+      <static>true</static>
+      <pose>-4.537 3.8002 0.0111 0 0 0.3517</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>1.291 1.291 1.291</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0019">
+      <static>true</static>
+      <pose>4.6046 5.5406 -0.0031 0 0 -0.675</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>0.613 0.613 0.613</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0020">
+      <static>true</static>
+      <pose>-5.7029 2.8852 0.0768 0 0 -0.1927</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.847 0.847 0.847</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0021">
+      <static>true</static>
+      <pose>-4.7439 -3.6055 -0.0111 0 0 -1.6785</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>1.226 1.226 1.226</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0022">
+      <static>true</static>
+      <pose>-0.0911 -4.6995 0.1052 0 0 2.1588</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>0.695 0.695 0.695</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0023">
+      <static>true</static>
+      <pose>1.8685 1.6854 -0.005 0 0 -2.7765</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>1.036 1.036 1.036</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0024">
+      <static>true</static>
+      <pose>-1.8115 0.4467 0.0013 0 0 2.1644</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_02/meshes/field_weed_02.glb</uri><scale>0.771 0.771 0.771</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="weed_0025">
+      <static>true</static>
+      <pose>-0.2367 3.0355 -0.0125 0 0 2.5733</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry>
+            <mesh><uri>model://field_weed_01/meshes/field_weed_01.glb</uri><scale>1.182 1.182 1.182</scale></mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Peripheral Boundary Trees & Shrubs (21 items) -->
+    <include>
+      <uri>model://coconut_palm_01</uri>
+      <name>boundary_palm_001</name>
+      <pose>-8.0226 7.3015 0.0009 0 0 -0.3254</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_002</name>
+      <pose>-7.5324 6.258 -0.0075 0 0 -1.3947</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_02</uri>
+      <name>boundary_palm_002</name>
+      <pose>-7.5479 -7.2516 0.0084 0 0 3.0273</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_004</name>
+      <pose>-7.726 -6.7688 -0.0042 0 0 2.5342</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_01</uri>
+      <name>boundary_palm_003</name>
+      <pose>-3.6905 7.1786 0.0258 0 0 1.7719</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_02</uri>
+      <name>boundary_palm_004</name>
+      <pose>-0.2701 7.112 -0.0214 0 0 -0.3764</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_007</name>
+      <pose>0.2466 6.9777 -0.0101 0 0 3.0447</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_01</uri>
+      <name>boundary_palm_005</name>
+      <pose>-0.1482 -6.9584 -0.0113 0 0 1.5707</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_009</name>
+      <pose>-0.6018 -7.1331 -0.0229 0 0 1.7426</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_02</uri>
+      <name>boundary_palm_006</name>
+      <pose>3.8378 7.0529 0.0273 0 0 -0.2201</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_01</uri>
+      <name>boundary_palm_007</name>
+      <pose>7.6281 7.0947 -0.021 0 0 -2.6087</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_012</name>
+      <pose>8.1733 6.8844 -0.0157 0 0 2.0268</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_02</uri>
+      <name>boundary_palm_008</name>
+      <pose>7.3659 -7.4812 0.0159 0 0 -2.8356</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_014</name>
+      <pose>7.9705 -6.8519 0.0178 0 0 1.7198</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_01</uri>
+      <name>boundary_palm_009</name>
+      <pose>-7.9127 -2.0157 0.026 0 0 1.8904</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_016</name>
+      <pose>-8.5932 -1.9766 0.0375 0 0 2.2502</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_02</uri>
+      <name>boundary_palm_010</name>
+      <pose>7.5497 -2.1731 0.005 0 0 1.1139</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_018</name>
+      <pose>7.7387 -1.7577 -0.0002 0 0 1.0783</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_01</uri>
+      <name>boundary_palm_011</name>
+      <pose>-8.177 2.4303 0.0244 0 0 -0.9548</pose>
+    </include>
+    <include>
+      <uri>model://coconut_palm_02</uri>
+      <name>boundary_palm_012</name>
+      <pose>7.7642 2.2466 -0.0031 0 0 -0.6475</pose>
+    </include>
+    <include>
+      <uri>model://boundary_shrub_01</uri>
+      <name>boundary_shrub_021</name>
+      <pose>8.5235 1.8242 0.0364 0 0 -2.6087</pose>
+    </include>
+    <model name="farm_overview_camera">
+      <static>true</static>
+      <pose>-6.390 -5.250 2.750 0 0.1980 0.6955</pose>
+      <link name="cam_link">
+        <sensor name="farm_overview_camera_sensor" type="camera">
+          <always_on>1</always_on>
+          <update_rate>2</update_rate>
+          <topic>/jasmine_farm/overview_camera</topic>
+          <camera>
+            <horizontal_fov>1.18</horizontal_fov>
+            <image><width>800</width><height>450</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>80.0</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+    <model name="farm_row_camera">
+      <static>true</static>
+      <pose>-6.340 -1.875 1.250 0 0.0211 0.0000</pose>
+      <link name="cam_link">
+        <sensor name="farm_row_camera_sensor" type="camera">
+          <always_on>1</always_on>
+          <update_rate>2</update_rate>
+          <topic>/jasmine_farm/row_camera</topic>
+          <camera>
+            <horizontal_fov>0.95</horizontal_fov>
+            <image><width>800</width><height>450</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>80.0</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+    <model name="farm_closeup_camera">
+      <static>true</static>
+      <pose>-0.746 -0.652 1.062 0 0.5001 0.7343</pose>
+      <link name="cam_link">
+        <sensor name="farm_closeup_camera_sensor" type="camera">
+          <always_on>1</always_on>
+          <update_rate>2</update_rate>
+          <topic>/jasmine_farm/closeup_camera</topic>
+          <camera>
+            <horizontal_fov>0.82</horizontal_fov>
+            <image><width>800</width><height>450</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>80.0</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

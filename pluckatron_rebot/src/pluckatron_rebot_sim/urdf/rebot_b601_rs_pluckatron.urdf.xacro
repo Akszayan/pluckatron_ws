@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ReBot_Arm_RS">
+  <xacro:arg name="initial_positions_file" default="$(find pluckatron_rebot_sim)/config/initial_positions.yaml"/>
+  <xacro:arg name="controllers_file" default="$(find pluckatron_rebot_sim)/config/gz_ros2_controllers.yaml"/>
+  <xacro:arg name="base_xyz" default="0.0 -0.30 0.75"/>
+  <xacro:arg name="base_rpy" default="0.0 0.0 1.5708"/>
+  <xacro:arg name="with_wrist_camera" default="true"/>
+  <xacro:arg name="use_sim" default="true"/>
+
+  <!-- Official ReBot Arm B601-RS URDF -->
+  <xacro:include filename="$(find rebotarm_bringup)/description/RS/urdf/ReBot_Arm_RS.urdf"/>
+  <xacro:include filename="$(find pluckatron_rebot_sim)/urdf/realsense_d405_gz.urdf.xacro"/>
+
+  <!-- World mount placing B601-RS on the manipulation work table facing +Y toward jasmine plant -->
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <origin xyz="$(arg base_xyz)" rpy="$(arg base_rpy)"/>
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+
+  <!-- Gripper TCP centered between parallel finger pinch pads -->
+  <link name="gripper_tcp">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-4"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+  </link>
+  <joint name="gripper_tcp_joint" type="fixed">
+    <origin xyz="-0.015 0 0" rpy="0 0 0"/>
+    <parent link="gripper_end"/>
+    <child link="gripper_tcp"/>
+  </joint>
+
+  <!-- Official B601-RS D405 Wrist Camera Mount (D405_305_Mount) + Intel RealSense D405 RGB-D -->
+  <xacro:if value="$(arg with_wrist_camera)">
+    <xacro:property name="mount_xyz" value="-0.1201 0.0003 0.0507"/>
+    <xacro:property name="mount_rpy" value="1.5827 0.0024 1.5515"/>
+    <xacro:property name="camera_xyz" value="-0.0003 0.0443 -0.0093"/>
+    <xacro:property name="camera_rpy" value="-0.0225 -1.0448 -1.5460"/>
+
+    <link name="camera_mount_link">
+      <inertial>
+        <origin xyz="0 0.030 0.009" rpy="0 0 0"/>
+        <mass value="0.035"/>
+        <inertia ixx="2.5e-5" ixy="0" ixz="0" iyy="1.5e-5" iyz="0" izz="2.5e-5"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://pluckatron_rebot_sim/meshes/mounts/D405_305_Mount.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="rs_pla_black"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0.0305 0.0094" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.048 0.114 0.062"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="gripper_to_mount" type="fixed">
+      <parent link="gripper_end"/>
+      <child link="camera_mount_link"/>
+      <origin xyz="${mount_xyz}" rpy="${mount_rpy}"/>
+    </joint>
+
+    <xacro:realsense_d405_camera
+      name="wrist_camera"
+      parent="camera_mount_link"
+      width="640"
+      height="480"
+      update_rate="10"
+      topic="wrist_camera">
+      <origin xyz="${camera_xyz}" rpy="${camera_rpy}"/>
+    </xacro:realsense_d405_camera>
+  </xacro:if>
+
+  <!-- Gripper finger contact tuning & Gazebo contact sensors for BreakableJointSystem pinch detection -->
+  <gazebo reference="gripper_left">
+    <mu1>1.6</mu1>
+    <mu2>1.6</mu2>
+    <sensor name="gripper_left_contact" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <contact>
+        <collision>gripper_left_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+  <gazebo reference="gripper_right">
+    <mu1>1.6</mu1>
+    <mu2>1.6</mu2>
+    <sensor name="gripper_right_contact" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <contact>
+        <collision>gripper_right_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+
+  <!-- ros2_control hardware interface for Gazebo Sim -->
+  <xacro:property name="initial_positions" value="${xacro.load_yaml('$(arg initial_positions_file)')['initial_positions']}"/>
+
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <xacro:if value="$(arg use_sim)">
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </xacro:if>
+      <xacro:unless value="$(arg use_sim)">
+        <plugin>mock_components/GenericSystem</plugin>
+      </xacro:unless>
+    </hardware>
+
+    <joint name="joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['joint1']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['joint2']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['joint3']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['joint4']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="joint5">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['joint5']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="joint6">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['joint6']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="gripper_joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['gripper_joint1']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+    <joint name="gripper_joint2">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${initial_positions['gripper_joint2']}</param></state_interface>
+      <state_interface name="velocity"><param name="initial_value">0.0</param></state_interface>
+    </joint>
+  </ros2_control>
+
+  <xacro:if value="$(arg use_sim)">
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+        <position_proportional_gain>2.0</position_proportional_gain>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>

@@ -1,0 +1,31 @@
+# Gazebo Harmonic <-> ROS 2 Jazzy Bridge for Pluckatron Jasmine Farm
+
+- ros_topic_name: "/jasmine_farm/detached_events"
+  gz_topic_name: "/jasmine_farm/detached_events"
+  ros_type_name: "std_msgs/msg/String"
+  gz_type_name: "gz.msgs.StringMsg"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/jasmine_farm/pinch_state"
+  gz_topic_name: "/jasmine_farm/pinch_state"
+  ros_type_name: "std_msgs/msg/String"
+  gz_type_name: "gz.msgs.StringMsg"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/jasmine_farm/overview_camera"
+  gz_topic_name: "/jasmine_farm/overview_camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/jasmine_farm/row_camera"
+  gz_topic_name: "/jasmine_farm/row_camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/jasmine_farm/closeup_camera"
+  gz_topic_name: "/jasmine_farm/closeup_camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
