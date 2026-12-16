@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="coconut_palm_02">
+    <static>true</static>
+    <link name="link">
+      <collision name="coconut_palm_02_collision">
+        <pose>0 0 2.7200 0 0 0</pose>
+        <geometry><cylinder><radius>0.1800</radius><length>5.4400</length></cylinder></geometry>
+      </collision>
+      <visual name="coconut_palm_02_visual">
+        <geometry>
+          <mesh>
+            <uri>model://coconut_palm_02/meshes/coconut_palm_02.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

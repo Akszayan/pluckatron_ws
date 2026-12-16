@@ -1,0 +1,16 @@
+# Intel RealSense D435i Global Overhead Camera Configuration (realsense2_camera / sim parity)
+global_camera:
+  ros__parameters:
+    camera_name: "global_camera"
+    device_type: "d435i"
+    enable_color: true
+    enable_depth: true
+    enable_gyro: false
+    enable_accel: false
+    align_depth.enable: true
+    pointcloud.enable: true
+    rgb_camera.color_profile: "640x480x30"
+    depth_module.depth_profile: "640x480x30"
+    clip_distance: 2.5
+    publish_tf: true
+    tf_publish_rate: 0.0

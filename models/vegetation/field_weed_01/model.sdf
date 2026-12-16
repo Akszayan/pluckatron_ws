@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="field_weed_01">
+    <static>true</static>
+    <link name="link">
+      <visual name="field_weed_01_visual">
+        <geometry>
+          <mesh>
+            <uri>model://field_weed_01/meshes/field_weed_01.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

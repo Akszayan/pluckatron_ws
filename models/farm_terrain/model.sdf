@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="farm_terrain">
+    <static>true</static>
+    <link name="terrain_link">
+      <collision name="terrain_collision">
+        <geometry>
+          <mesh>
+            <uri>model://farm_terrain/meshes/farm_terrain_collision.stl</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.92</mu>
+              <mu2>0.92</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>10000000.0</kp>
+              <kd>1000.0</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="terrain_skirt_visual">
+        <pose>0 0 -0.18 0 0 0</pose>
+        <geometry>
+          <plane><normal>0 0 1</normal><size>68.3 68.3</size></plane>
+        </geometry>
+        <material>
+          <ambient>0.28 0.18 0.12 1</ambient>
+          <diffuse>0.36 0.23 0.15 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="terrain_visual">
+        <geometry>
+          <mesh>
+            <uri>model://farm_terrain/meshes/farm_terrain_visual.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

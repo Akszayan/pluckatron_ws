@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="boundary_shrub_01">
+    <static>true</static>
+    <link name="link">
+      <collision name="boundary_shrub_01_collision">
+        <pose>0 0 0.4500 0 0 0</pose>
+        <geometry><cylinder><radius>0.3500</radius><length>0.9000</length></cylinder></geometry>
+      </collision>
+      <visual name="boundary_shrub_01_visual">
+        <geometry>
+          <mesh>
+            <uri>model://boundary_shrub_01/meshes/boundary_shrub_01.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

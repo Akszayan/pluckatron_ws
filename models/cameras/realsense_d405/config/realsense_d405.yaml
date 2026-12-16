@@ -1,0 +1,15 @@
+# Intel RealSense D405 Wrist Camera Configuration (realsense2_camera / sim parity)
+wrist_camera:
+  ros__parameters:
+    camera_name: "wrist_camera"
+    device_type: "d405"
+    enable_color: true
+    enable_depth: true
+    align_depth.enable: true
+    pointcloud.enable: true
+    rgb_camera.color_profile: "640x480x30"
+    depth_module.depth_profile: "640x480x30"
+    depth_module.infra_profile: "640x480x30"
+    clip_distance: 0.6
+    publish_tf: true
+    tf_publish_rate: 0.0

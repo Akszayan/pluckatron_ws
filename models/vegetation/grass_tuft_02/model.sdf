@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="grass_tuft_02">
+    <static>true</static>
+    <link name="link">
+      <visual name="grass_tuft_02_visual">
+        <geometry>
+          <mesh>
+            <uri>model://grass_tuft_02/meshes/grass_tuft_02.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
